@@ -60,20 +60,15 @@ export const FeedbackForm = ({ className, ...props }: FeedbackFormProps) => {
     <FormProvider {...methods}>
       <form
         className={cn('max-w-[288px]', className)}
-        onSubmit={handleSubmit(onSubmit, (error) => {
-          console.log(error);
-          onValidationError();
-        })}
+        onSubmit={handleSubmit(onSubmit, onValidationError)}
         {...props}>
         <div className="flex flex-col gap-6">
           <RHFInput<FeedbackFormData> name="name" placeholder="Имя *" />
-
           <RHFInput<FeedbackFormData> name="phone" placeholder="Телефон  *" />
           <RHFInput<FeedbackFormData>
             name="repoLink"
             placeholder="Ссылка на репозиторий"
           />
-
           <RHFInput<FeedbackFormData> name="email" placeholder="Email" />
           <RHFInput<FeedbackFormData>
             name="service"

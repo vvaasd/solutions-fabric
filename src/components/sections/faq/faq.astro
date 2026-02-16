@@ -12,5 +12,5 @@ const { class: className, ...props } = Astro.props;
 
 <section class={cn('', className)} {...props}>
   <h2 class="title text-center">FAQ</h2>
-  <FaqAccordion client:load />
+  <FaqAccordion client:visible />
 </section>

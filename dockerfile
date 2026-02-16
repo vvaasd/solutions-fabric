@@ -7,19 +7,27 @@ RUN corepack enable
 WORKDIR /app
 
 COPY package.json pnpm-lock.yaml ./
+
 RUN pnpm install --frozen-lockfile
 
 COPY . .
-
 RUN pnpm run build
 
 # -----------------------------
-# 2) Nginx production server
+# 2) Production server (Node.js)
 # -----------------------------
-FROM nginx:stable-alpine
+FROM node:22-alpine AS runtime
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=builder /app/dist /usr/share/nginx/html
+WORKDIR /app
+
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package.json ./package.json
+
+ENV HOST=0.0.0.0
+ENV PORT=3000
+ENV NODE_ENV=production
 
 EXPOSE 3000
-CMD ["nginx", "-g", "daemon off;"]
+
+CMD ["node", "./dist/server/entry.mjs"]

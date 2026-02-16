@@ -7,7 +7,7 @@ import eslintPluginAstro from 'eslint-plugin-astro';
 
 export default [
   {
-    ignores: ['dist', 'node_modules', 'plop-templates', '.astro'],
+    ignores: ['dist', 'node_modules', 'plop-templates', 'build', '.astro'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

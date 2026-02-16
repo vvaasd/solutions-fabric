@@ -10,6 +10,8 @@ import process from 'node:process';
 import { loadEnv } from 'vite';
 import { iconTypeGenerator, imageGenerator } from './integrations';
 
+import node from '@astrojs/node';
+
 const env = loadEnv(process.env.NODE_ENV || 'development', process.cwd(), '');
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -28,7 +30,7 @@ export default defineConfig({
   ],
   site: env.SITE_URL,
   trailingSlash: 'never',
-  outDir: './build-only/dist',
+  output: 'server',
   env: {
     schema: {
       SITE_URL: envField.string({
@@ -55,5 +57,11 @@ export default defineConfig({
         '@': path.resolve(__dirname, './src'),
       },
     },
+  },
+  adapter: node({
+    mode: 'standalone',
+  }),
+  security: {
+    checkOrigin: false, //! false dev-only
   },
 });
