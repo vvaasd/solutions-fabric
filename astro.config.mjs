@@ -28,6 +28,7 @@ export default defineConfig({
   ],
   site: env.SITE_URL,
   trailingSlash: 'never',
+  outDir: './build-only/dist',
   env: {
     schema: {
       SITE_URL: envField.string({

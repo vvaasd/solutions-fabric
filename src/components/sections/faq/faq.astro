@@ -1,0 +1,16 @@
+---
+// import styles from './faq.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+
+import { FaqAccordion } from '@/components/sections/faq/faqAccordion';
+
+type Props = HTMLAttributes<'section'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<section class={cn('', className)} {...props}>
+  <h2 class="title text-center">FAQ</h2>
+  <FaqAccordion client:load />
+</section>

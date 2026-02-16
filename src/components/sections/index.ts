@@ -1,8 +1,10 @@
 export { Hero } from './hero';
-export { Community } from './community';
-export { About } from './about';
-export { Illustrations } from './illustrations';
-export { Programms } from './programms';
-export { Result } from './result';
-export { Team } from './team';
+export { Problems } from './problems';
+export { Audit } from './audit';
+export { Rise } from './rise';
+export { Benefits } from './benefits';
+export { Prices } from './prices';
+export { Clients } from './clients';
+export { Feedback } from './feedback';
 export { Faq } from './faq';
+export { Scale } from './scale';

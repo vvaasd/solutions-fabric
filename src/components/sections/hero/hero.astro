@@ -1,10 +1,50 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
+import { STEPS } from '@/components/sections/hero/hero.const';
+import { Check } from 'lucide-react';
+import { Icon } from '@/components';
+import { AnchorButton } from '@/components/ui';
+import { ANCHOR_IDS } from '@/const';
 
 type Props = HTMLAttributes<'div'>;
 
 const { class: className, ...props } = Astro.props;
 ---
 
-<div class={cn('', className)} {...props}></div>
+<div class={cn('', className)} {...props}>
+  <h1 class="mt-16 text-center text-[60px] font-bold">
+    Выводим <span class="font-second text-primary">vibecode</span> в стабильный продакшен
+    за 3 дня аудита
+  </h1>
+  <ul class="mt-8 flex items-center justify-center gap-4">
+    {
+      STEPS.map(({ text, title }, index) => {
+        const isLast = index === STEPS.length - 1;
+
+        return (
+          <li class="flex items-center justify-center gap-4">
+            <div class="flex max-w-58 flex-col items-center">
+              <div class="text-primary flex justify-center text-[40px] leading-none font-bold">
+                {!isLast ? (
+                  index + 1
+                ) : (
+                  <Check className="text-[#78e557] size-10 " />
+                )}
+              </div>
+              <p class="max-w-fit text-center text-xl">{title}</p>
+              <p class="text-primary w-min text-center">{text}</p>
+            </div>
+            {!isLast && <Icon name="arrow-right-long" className="h-5" />}
+          </li>
+        );
+      })
+    }
+  </ul>
+  <div class="mt-8 flex justify-center gap-6 font-light">
+    <AnchorButton href={'/#' + ANCHOR_IDS.audit} className="px-10 py-5"
+      >ЗАКАЗАТЬ АУДИТ</AnchorButton
+    >
+    <AnchorButton href={'/#' + ANCHOR_IDS.cases}>КЕЙСЫ</AnchorButton>
+  </div>
+</div>

@@ -9,7 +9,7 @@
 
   body {
     @apply font-family text-foreground bg-background transition-colors;
-    @apply w-desktop mx-auto px-24;
+    @apply w-desktop mx-auto px-30;
   }
 
   button:not(:disabled),

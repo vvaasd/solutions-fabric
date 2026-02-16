@@ -1,0 +1,11 @@
+---
+// import styles from './clients.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+
+type Props = HTMLAttributes<'div'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div class={cn('', className)} {...props}></div>

@@ -2,10 +2,67 @@
 // import styles from './footer.module.css';
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
+import { AnchorButton } from '@/components/ui';
+import { NAV_LINKS, CONTACTS } from '@/const';
+import { Icon } from '@/components';
 
 type Props = HTMLAttributes<'footer'>;
 
 const { class: className, ...props } = Astro.props;
 ---
 
-<footer class={cn('', className)} {...props}></footer>
+<footer class={cn('py-12', className)} {...props}>
+  <div class="flex items-center justify-between">
+    <nav>
+      <h4 class="text-primary mb-4 text-xs font-medium">НАВИГАЦИЯ</h4>
+      <ul class="flex flex-col gap-4">
+        {
+          NAV_LINKS.map(({ href, label }) => (
+            <li>
+              <AnchorButton
+                variant={'link'}
+                size={'none'}
+                href={href}
+                className="">
+                {label}
+              </AnchorButton>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <AnchorButton
+      href="/"
+      variant="ghost"
+      size="none"
+      aria-label="Фабрика решениий">
+      <Icon name="logo" />
+    </AnchorButton>
+    <div class="mt-auto h-full">
+      <h4 class="text-primary mb-4 text-xs font-medium">КОНТАКТЫ</h4>
+      <ul class="flex flex-col gap-4">
+        {
+          CONTACTS.map(({ href, label, insteadHref }) => (
+            <li class="text-xs font-light">
+              {label}
+              <AnchorButton
+                variant={'link'}
+                size={'none'}
+                href={href}
+                className="underline">
+                {insteadHref}
+              </AnchorButton>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="bg-primary my-8 h-px w-full"></div>
+  <div class="flex justify-between text-xs font-light text-white/80">
+    <div>©2026 Фабрика решений</div>
+    <AnchorButton href="/" variant="ghost" size="none" className="underline">
+      Политика конфиденциальности
+    </AnchorButton>
+  </div>
+</footer>

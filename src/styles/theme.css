@@ -1,5 +1,6 @@
 @theme inline {
   --font-family: 'Roboto', sans-serif;
+  --font-second: 'JetBrains Mono', monospace;
   --breakpoint-desktop: var(--desktop);
   --spacing-desktop: var(--desktop);
   --spacing-mobile: var(--mobile);

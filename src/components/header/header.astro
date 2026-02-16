@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
-import { Icon, Logos } from '@/components';
+import { Icon } from '@/components';
 import { ANCHOR_IDS, NAV_LINKS } from '@/const';
 import { AnchorButton } from '@/components/ui';
 
@@ -13,7 +13,13 @@ const { class: className, ...props } = Astro.props;
 <header
   class={cn('flex justify-between gap-6 items-center py-4', className)}
   {...props}>
-  <Logos />
+  <AnchorButton
+    href="/"
+    variant="ghost"
+    size="none"
+    aria-label="Фабрика решениий">
+    <Icon name="logo" className="h-11" />
+  </AnchorButton>
   <nav>
     <ul class="flex gap-6">
       {
@@ -23,7 +29,7 @@ const { class: className, ...props } = Astro.props;
               variant={'link'}
               size={'none'}
               href={href}
-              className="">
+              className="uppercase">
               {label}
             </AnchorButton>
           </li>
@@ -31,7 +37,7 @@ const { class: className, ...props } = Astro.props;
       }
     </ul>
   </nav>
-  <AnchorButton href={'#' + ANCHOR_IDS.register}>
-    Регистрация<Icon name="arrow-left" className="rotate-180" />
-  </AnchorButton>
+  <AnchorButton href={'#' + ANCHOR_IDS.feedback} size="sm"
+    >ЗАКАЗАТЬ АУДИТ</AnchorButton
+  >
 </header>

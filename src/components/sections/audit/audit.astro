@@ -1,0 +1,57 @@
+---
+// import styles from './audit.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { DAYS, RESULT } from '@/components/sections/audit/audit.const';
+import { AnchorButton } from '@/components/ui';
+import { ANCHOR_IDS } from '@/const';
+import { Icon } from '@/components';
+
+type Props = HTMLAttributes<'section'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<section id={ANCHOR_IDS.audit} class={cn('', className)} {...props}>
+  <h2 class="title">3-дневный аудит: от хаоса к плану</h2>
+  <div class="mt-12 flex items-center justify-between">
+    <div class="relative">
+      <ul class="flex flex-col gap-14">
+        {
+          DAYS.map(({ text, title }) => (
+            <li>
+              <p class="text-[28px] leading-[33px]">{title}</p>
+              <p class="text-primary mt-1 text-2xl leading-[28px]">{text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <Icon
+        name="arrow-1"
+        className="absolute top-[54px] left-1/2 translate-x-2"
+      />
+      <Icon
+        name="arrow-2"
+        className="absolute top-[173px] -left-1/3 translate-x-2"
+      />
+    </div>
+    <section class="relative flex flex-col items-end gap-6">
+      <h3 class="text-primary text-end text-2xl font-medium">
+        Результат, который вы получите
+      </h3>
+      <ul>
+        {
+          RESULT.map((item) => (
+            <li class="text-right text-2xl leading-[1.16] font-light">
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+      <AnchorButton href={'/#' + ANCHOR_IDS.feedback} className="w-fit"
+        >ОБСУДИТЬ ПО ЗВОНКУ</AnchorButton
+      >
+      <Icon name="growing-line" className="absolute -top-8 -right-19 -z-1" />
+    </section>
+  </div>
+</section>

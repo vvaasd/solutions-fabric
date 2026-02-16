@@ -2,7 +2,6 @@ import * as React from 'react';
 import * as AccordionPrimitive from '@radix-ui/react-accordion';
 
 import { cn } from '@/lib';
-import { Icon } from '@/components';
 
 function Accordion({
   ...props
@@ -38,10 +37,6 @@ function AccordionTrigger({
         )}
         {...props}>
         {children}
-        <Icon
-          name="plus"
-          className="pointer-events-none size-8 w-8 shrink-0 translate-y-0.5 transition-transform duration-200"
-        />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );

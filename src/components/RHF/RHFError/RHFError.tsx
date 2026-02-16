@@ -11,7 +11,9 @@ export const RHFError = ({
   if (!error) return null;
 
   return (
-    <span className={cn('text-destructive text-xs', className)} {...props}>
+    <span
+      className={cn('text-destructive text-[10px] font-light', className)}
+      {...props}>
       {error.message}
     </span>
   );

@@ -1,0 +1,19 @@
+---
+// import styles from './feedback.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { FeedbackForm } from '@/components/sections/feedback/feedbackForm';
+
+type Props = HTMLAttributes<'section'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<section class={cn('flex flex-col items-center', className)} {...props}>
+  <h2 class="title text-center">Начните сегодня</h2>
+  <p class="text-primary mt-8 text-center text-2xl leading-[0.9]">
+    Расскажите о своём вайбкод-продукте — за 3 дня вы получите аудит
+    и&nbsp;конкретный&nbsp;план&nbsp;вывода&nbsp;в&nbsp;продакшн.
+  </p>
+  <FeedbackForm client:load className="mt-12" />
+</section>

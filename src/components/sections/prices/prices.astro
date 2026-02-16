@@ -1,0 +1,37 @@
+---
+// import styles from './prices.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { SERVICES } from '@/components/sections/prices/prices.const';
+import { AnchorButton } from '@/components/ui';
+import { ANCHOR_IDS } from '@/const';
+
+type Props = HTMLAttributes<'section'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<section
+  class={cn('flex justify-center flex-col items-center', className)}
+  {...props}>
+  <div class="flex items-center justify-center gap-8">
+    <h2 class="title">Прозрачные цены</h2>
+    <AnchorButton href={'#' + ANCHOR_IDS.feedback}
+      >РАССЧИТАТЬ ПРОЕКТ</AnchorButton
+    >
+  </div>
+  <ul class="mt-14 flex gap-20">
+    {
+      SERVICES.map(({ title, items }) => (
+        <li>
+          <h4 class="text-primary text-2xl font-medium">{title}</h4>
+          <ul class="mt-6 flex flex-col gap-4">
+            {items.map((item) => (
+              <li class="text-xl">{item}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
+</section>
