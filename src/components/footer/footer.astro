@@ -1,0 +1,11 @@
+---
+// import styles from './footer.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+
+type Props = HTMLAttributes<'footer'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<footer class={cn('', className)} {...props}></footer>

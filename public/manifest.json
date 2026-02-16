@@ -1,0 +1,21 @@
+{
+  "name": "ИИ-идеи будущего",
+  "short_name": "ИИ-идеи",
+  "description": "",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "categories": ["education"],
+  "lang": "ru",
+  "background_color": "#fff",
+  "theme_color": "#bdf522",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/favicon-96x96.png",
+      "type": "image/png",
+      "sizes": "96x96",
+      "purpose": "any monochrome"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { Icon, Logos } from '@/components';
+import { ANCHOR_IDS, NAV_LINKS } from '@/const';
+import { AnchorButton } from '@/components/ui';
+
+type Props = HTMLAttributes<'header'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<header
+  class={cn('flex justify-between gap-6 items-center py-4', className)}
+  {...props}>
+  <Logos />
+  <nav>
+    <ul class="flex gap-6">
+      {
+        NAV_LINKS.map(({ href, label }) => (
+          <li>
+            <AnchorButton
+              variant={'link'}
+              size={'none'}
+              href={href}
+              className="">
+              {label}
+            </AnchorButton>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <AnchorButton href={'#' + ANCHOR_IDS.register}>
+    Регистрация<Icon name="arrow-left" className="rotate-180" />
+  </AnchorButton>
+</header>

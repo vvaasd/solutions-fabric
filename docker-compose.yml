@@ -1,0 +1,12 @@
+services:
+  vibecoding_frontend:
+    build: .
+    container_name: vibecoding_frontend
+    ports:
+      - '3000:3000'
+    networks:
+      - vibecoding-net
+
+networks:
+  vibecoding-net:
+    external: false
