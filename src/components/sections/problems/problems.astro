@@ -2,10 +2,104 @@
 // import styles from './problems.module.css';
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
+import { ISSUES, REASONS } from '@/components/sections/problems/problems.const';
+import { BackgroundElement, Bordered, Icon } from '@/components';
 
-type Props = HTMLAttributes<'div'>;
+type Props = HTMLAttributes<'section'>;
 
 const { class: className, ...props } = Astro.props;
 ---
 
-<div class={cn('', className)} {...props}></div>
+<section class={cn('container relative', className)} {...props}>
+  <h2 class="title max-w-[500px] leading-[1.16]!">
+    Когда пора звать продакшн-инженеров
+  </h2>
+  <div class="mt-10 flex justify-between">
+    <div class="relative mb-10 ml-20">
+      <ul class="flex flex-col">
+        {
+          REASONS.map((item, index) => (
+            <li
+              class={cn('relative', {
+                'rotate-15': index === 0,
+                'mt-12 ml-12': index === 1,
+                'mt-6 ml-39 -rotate-15': index === 2,
+                'mt-6 ml-30 -rotate-8': index === 3,
+                'mt-8 ml-50 rotate-20': index === 4,
+              })}>
+              <Bordered
+                cutOffset={{
+                  from: 'bottom',
+                  offsetValue: '26px',
+                }}
+                cutHeight="54px"
+                className="pr-2 py-8 bg-black/60">
+                <p class="line-clamp-2 min-h-10 max-w-[280px] leading-5 text-balance whitespace-pre-line">
+                  {item}
+                </p>
+              </Bordered>
+            </li>
+          ))
+        }
+      </ul>
+      <Icon name="house" className="absolute top-23 -left-40 -z-10" />
+    </div>
+    <div class="grid grid-cols-[284px_182px] gap-x-2 gap-y-5">
+      {
+        ISSUES.map(({ title, Text }, index) => {
+          const isOdd = index % 2 !== 0;
+
+          const indexEl = (
+            <div
+              class={cn('text-primary text-right text-8xl font-bold', {
+                'text-left': !isOdd,
+              })}>
+              {index + 1}
+            </div>
+          );
+
+          return (
+            <>
+              {isOdd && indexEl}
+
+              <div class="self-center">
+                <h3
+                  class={cn('text-xl leading-none font-bold', {
+                    'text-right': !isOdd,
+                  })}>
+                  {title}
+                </h3>
+                <p
+                  class={cn('text-foreground/98 mt-2 leading-[1.16]', {
+                    'text-right': !isOdd,
+                  })}>
+                  <Text />
+                </p>
+              </div>
+              {!isOdd && indexEl}
+            </>
+          );
+        })
+      }
+    </div>
+  </div>
+  <BackgroundElement
+    type="icon"
+    name="bg-shape-1"
+    offsetX={750}
+    offsetY={150}
+    width={800}
+    rotate={180}
+  />
+  <BackgroundElement
+    type="radial"
+    offsetX={700}
+    offsetY={150}
+    width="1400px"
+    height="1400px"
+    colorFrom="#402B20"
+    colorTo="transparent"
+    opacity={0.8}
+    class=""
+  />
+</section>

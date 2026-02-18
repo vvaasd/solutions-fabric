@@ -4,13 +4,34 @@ import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
 
 import { FaqAccordion } from '@/components/sections/faq/faqAccordion';
+import { BackgroundElement } from '@/components';
 
 type Props = HTMLAttributes<'section'>;
 
 const { class: className, ...props } = Astro.props;
 ---
 
-<section class={cn('', className)} {...props}>
+<section
+  class={cn('container relative flex flex-col items-center', className)}
+  {...props}>
   <h2 class="title text-center">FAQ</h2>
   <FaqAccordion client:visible />
+
+  <BackgroundElement
+    type="radial"
+    offsetX={860}
+    offsetY={-400}
+    width="1500px"
+    height="1500px"
+    colorFrom="#402B20"
+    colorTo="transparent"
+    opacity={0.6}
+  />
+  <BackgroundElement
+    type="icon"
+    name="bg-shape-1"
+    offsetX={-700}
+    offsetY={0}
+    width={700}
+  />
 </section>

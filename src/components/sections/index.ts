@@ -1,5 +1,6 @@
 export { Hero } from './hero';
 export { Problems } from './problems';
+export { Problems2 } from './problems2';
 export { Audit } from './audit';
 export { Rise } from './rise';
 export { Benefits } from './benefits';

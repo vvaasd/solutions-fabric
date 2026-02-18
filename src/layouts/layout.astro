@@ -1,7 +1,7 @@
 ---
-import { Footer, Header } from '@/components';
+import { BackgroundElement, Footer, Header } from '@/components';
 import '../styles/index.css';
-import { SITE_URL } from 'astro:env/client';
+// import { SITE_URL } from 'astro:env/client';
 import { Toaster } from '@/components/ui';
 
 type MetaKey =
@@ -18,7 +18,7 @@ const {
   description = '',
   ogTitle = title,
   ogDescription = description,
-  ogImage = `https://${SITE_URL}/og-image.png`,
+  // ogImage = `https://${SITE_URL}/og-image.png`,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -41,13 +41,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={ogDescription} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
-    <meta property="og:image" content={ogImage} />
+    <!-- <meta property="og:image" content={ogImage} /> -->
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Фабрика Решений" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,11 +58,33 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     />
   </head>
   <body>
-    <Header />
-    <main>
-      <slot />
-    </main>
-    <Footer />
+    <div class="relative overflow-x-hidden">
+      <Header />
+      <main>
+        <slot />
+      </main>
+      <Footer />
+      <BackgroundElement
+        noTranslate
+        class="top-0! left-0!"
+        type="linear"
+        width="100%"
+        height="900px"
+        colorFrom="#2F2720"
+        colorVia="#212016ab"
+        colorTo="transparent"
+      />
+      <BackgroundElement
+        noTranslate
+        class="top-0! left-0!"
+        type="linear"
+        width="100%"
+        height="100px"
+        colorFrom="#000"
+        colorVia="#000"
+        colorTo="transparent"
+      />
+    </div>
     <Toaster client:load />
     <script is:inline>
       (() => {

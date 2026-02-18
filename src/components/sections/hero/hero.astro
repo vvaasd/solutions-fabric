@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
 import { STEPS } from '@/components/sections/hero/hero.const';
 import { Check } from 'lucide-react';
-import { Icon } from '@/components';
+import { BackgroundElement, Icon } from '@/components';
 import { AnchorButton } from '@/components/ui';
 import { ANCHOR_IDS } from '@/const';
 
@@ -12,8 +12,13 @@ type Props = HTMLAttributes<'div'>;
 const { class: className, ...props } = Astro.props;
 ---
 
-<div class={cn('', className)} {...props}>
-  <h1 class="mt-16 text-center text-[60px] font-bold">
+<div
+  class={cn(
+    'container min-h-[calc(100dvh-76px-60px)] flex flex-col justify-center',
+    className
+  )}
+  {...props}>
+  <h1 class="text-center text-[60px] leading-[1.16] font-bold">
     Выводим <span class="font-second text-primary">vibecode</span> в стабильный продакшен
     за 3 дня аудита
   </h1>
@@ -41,10 +46,55 @@ const { class: className, ...props } = Astro.props;
       })
     }
   </ul>
-  <div class="mt-8 flex justify-center gap-6 font-light">
-    <AnchorButton href={'/#' + ANCHOR_IDS.audit} className="px-10 py-5"
+  <div class="mt-12 mb-18 flex justify-center gap-6 font-light">
+    <AnchorButton withArrow href={'#' + ANCHOR_IDS.feedback}
       >ЗАКАЗАТЬ АУДИТ</AnchorButton
     >
-    <AnchorButton href={'/#' + ANCHOR_IDS.cases}>КЕЙСЫ</AnchorButton>
+    <AnchorButton withArrow href={'#' + ANCHOR_IDS.audit}
+      >ПОДРОБНЕЕ</AnchorButton
+    >
   </div>
+
+  <BackgroundElement
+    type="icon"
+    name="bg-ellipse-1"
+    offsetX={-580}
+    offsetY={280}
+    width={300}
+    rotate={180}
+  />
+  <BackgroundElement
+    type="icon"
+    name="bg-triangle-1"
+    offsetX={-420}
+    offsetY={570}
+    width={250}
+    rotate={30}
+  />
+  <BackgroundElement
+    type="icon"
+    name="bg-star-1"
+    offsetX={450}
+    offsetY={500}
+    width={333}
+    rotate={-17}
+  />
+  <BackgroundElement
+    type="icon"
+    name="bg-triangle-1"
+    offsetX={620}
+    offsetY={250}
+    width={250}
+    rotate={117}
+  />
+  <BackgroundElement
+    type="radial"
+    offsetX={0}
+    offsetY={0}
+    width="1200px"
+    height="1200px"
+    colorFrom="#402B20"
+    colorTo="transparent"
+    opacity={0.5}
+  />
 </div>

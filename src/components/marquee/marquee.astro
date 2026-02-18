@@ -1,0 +1,33 @@
+---
+import { cn } from '@/lib';
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'section'> & {
+  pauseOnHover?: boolean;
+};
+
+const { pauseOnHover, class: className, ...props } = Astro.props;
+---
+
+<div class={cn('group flex w-full overflow-hidden', className)} {...props}>
+  <div
+    class={cn(
+      'animate-marquee flex shrink-0 items-center justify-around',
+      pauseOnHover && 'group-hover:paused'
+    )}>
+    <slot />
+  </div>
+
+  {
+    Array.from({ length: 2 }).map((_, index) => (
+      <div
+        class={cn(
+          'animate-marquee flex shrink-0 items-center justify-around',
+          pauseOnHover && 'group-hover:paused'
+        )}
+        aria-hidden={index === 0 ? 'false' : 'true'}>
+        <slot />
+      </div>
+    ))
+  }
+</div>

@@ -2,10 +2,62 @@
 // import styles from './rise.module.css';
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
+import { METRICS } from '@/components/sections/rise/rise.const';
+import { AnchorButton } from '@/components/ui';
+import { ANCHOR_IDS } from '@/const';
+import { BackgroundElement, Bordered, Icon } from '@/components';
 
-type Props = HTMLAttributes<'div'>;
+type Props = HTMLAttributes<'section'>;
 
 const { class: className, ...props } = Astro.props;
 ---
 
-<div class={cn('', className)} {...props}></div>
+<section
+  class={cn('container flex gap-10 flex-col items-center relative', className)}
+  {...props}>
+  <div class="flex items-center gap-16">
+    <h2 class="title">Из прототипа в продакшен</h2>
+    <AnchorButton href={'#' + ANCHOR_IDS.benefits} withArrow className="px-10"
+      >О НАС</AnchorButton
+    >
+  </div>
+  <ul class="grid grid-cols-[370px_370px] gap-8">
+    {
+      METRICS.map(({ title, subTitle, before, after }) => (
+        <li class="relative pt-8 pb-6">
+          <div class="text-primary flex items-end leading-none">
+            <h3 class="text-[48px] font-bold">{title}</h3>
+            <p class="text-lg font-medium">{subTitle}</p>
+          </div>
+          <div class="mt-2 flex flex-col gap-1 px-6 text-lg font-light">
+            <p class="text-end">{after}</p>
+            <Icon name="line-1" />
+            <p class="">{before}</p>
+          </div>
+          <div />
+          <Bordered
+            className="absolute! h-[calc(100%-24px)] w-[calc(100%-24px)] m-3 top-0 left-0 -z-1"
+            cutOffset={{ from: 'top', offsetValue: '16px' }}
+            cutHeight="56px"
+          />
+        </li>
+      ))
+    }
+  </ul>
+  <BackgroundElement
+    type="icon"
+    name="bg-triangle-1"
+    offsetX={580}
+    offsetY={470}
+    width={300}
+    rotate={150}
+  />
+  <BackgroundElement
+    type="icon"
+    name="bg-ellipse-1"
+    offsetX={700}
+    offsetY={110}
+    width={480}
+    rotate={0}
+  />
+</section>

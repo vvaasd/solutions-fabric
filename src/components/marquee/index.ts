@@ -1,1 +1,1 @@
-export { Marquee } from './marquee';
+export { default as Marquee } from './marquee.astro';

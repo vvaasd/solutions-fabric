@@ -1,0 +1,93 @@
+---
+import { Icon } from '@/components';
+import type { IconName } from '@/types';
+
+type Props = {
+  type?: 'icon' | 'radial' | 'linear';
+  /** Имя иконки (обязательно, если type='icon') */
+  name?: IconName;
+  /** Смещение по X от центра (в пикселях). Например: 400 или -200 */
+  offsetX?: number;
+  /** Смещение по Y от центра (в пикселях) */
+  offsetY?: number;
+  /** Поворот в градусах */
+  rotate?: number;
+  /** Ширина (для градиентов), например '500px' или '100%' */
+  width?: string | number;
+  /** Высота (для градиентов) */
+  height?: string | number;
+  /** Прозрачность (0-1) */
+  opacity?: number;
+  /** Сила размытия для градиентов (класс Tailwind или значение) */
+  blur?: string;
+  /** Начальный цвет градиента */
+  colorFrom?: string;
+  colorVia?: string;
+  colorTo?: string;
+  class?: string;
+  noTranslate?: boolean;
+};
+
+const {
+  type = 'icon',
+  name,
+  offsetX = 0,
+  offsetY = 0,
+  rotate = 0,
+  width,
+  height,
+  opacity = 1,
+  blur = '',
+  colorFrom = '#402B20',
+  colorTo = 'rgba(0,0,0,0)',
+  colorVia = '',
+  class: className,
+  noTranslate,
+} = Astro.props;
+
+// 1. Формируем стили позиционирования
+const transformStyle = !noTranslate
+  ? `translate(-50%, 0) translate(${offsetX}px, ${offsetY}px) rotate(${rotate}deg)`
+  : '';
+
+const sizeStyle = {
+  width: typeof width === 'number' ? `${width}px` : width,
+  height: typeof height === 'number' ? `${height}px` : height,
+};
+
+// 2. Формируем фон для градиентов
+let backgroundStyle = '';
+
+if (type === 'radial') {
+  // Радиальный: от центра к краям
+  backgroundStyle = `radial-gradient(closest-side, ${colorFrom}, ${colorTo})`;
+  // Если размеры не переданы для пятна, ставим дефолт
+  if (!sizeStyle.width) sizeStyle.width = '600px';
+  if (!sizeStyle.height) sizeStyle.height = '600px';
+} else if (type === 'linear') {
+  // Линейный: сверху вниз
+  backgroundStyle = `linear-gradient(180deg, ${colorFrom}, ${colorVia ? colorVia + ', ' : ''}${colorTo})`;
+  if (!sizeStyle.width) sizeStyle.width = '100%';
+  if (!sizeStyle.height) sizeStyle.height = '400px';
+}
+---
+
+<div
+  class:list={[
+    'pointer-events-none absolute top-0 left-1/2 -z-100 select-none',
+    // Применяем blur только если это не иконка (или если явно хотим размыть иконку)
+    { [blur]: type !== 'icon', ['-z-10']: type !== 'icon' },
+    className,
+  ]}
+  style={{
+    transform: transformStyle,
+    opacity: opacity,
+    background: backgroundStyle,
+    ...sizeStyle,
+  }}>
+  {
+    type === 'icon' && name && (
+      <Icon name={name} className="block h-full w-full text-current" />
+    )
+  }
+</div>

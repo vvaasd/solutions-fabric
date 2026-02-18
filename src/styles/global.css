@@ -9,11 +9,19 @@
 
   body {
     @apply font-family text-foreground bg-background transition-colors;
-    @apply w-desktop mx-auto px-30;
+    @apply min-w-desktop scroll-smooth;
   }
 
   button:not(:disabled),
   [role='button']:not(:disabled) {
     @apply cursor-pointer;
   }
+}
+
+.container {
+  @apply max-w-desktop mx-auto px-30 py-15;
+}
+
+.test {
+  @apply rounded-full border border-red-900;
 }

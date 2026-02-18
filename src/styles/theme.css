@@ -49,7 +49,7 @@
   --shadow-widget: var(--shadow-widget);
   --shadow-tag: var(--shadow-tag);
 
-  --animate-marquee: marquee 5s linear infinite;
+  --animate-marquee: marquee 10s linear infinite;
 }
 
 @keyframes marquee {
@@ -74,7 +74,7 @@
   --popover-foreground: oklch(0.985 0 0);
   --primary: #d5cd85fa;
   --primary-foreground: #d5cd85fa;
-  --secondary: rgba(255, 255, 255, 0.7);
+  --secondary: #ffe877;
   --secondary-foreground: rgba(0, 0, 0, 0.7);
   --muted: rgba(255, 255, 255, 0.4);
   --muted-foreground: rgba(0, 0, 0, 0.4);

@@ -1,14 +1,13 @@
 ---
 import {
   Audit,
-  // Benefits,
-  // Clients,
+  Benefits,
   Faq,
   Feedback,
   Hero,
   Prices,
-  // Problems,
-  // Rise,
+  Problems,
+  Rise,
   // Scale,
 } from '@/components';
 import Layout from '@/layouts/layout.astro';
@@ -16,16 +15,17 @@ import Layout from '@/layouts/layout.astro';
 export const prerender = true;
 ---
 
-<Layout title="" description="">
-  <section class="*:py-15">
+<Layout
+  title="Вывод вайбкодинга в продакшен: аудит кода за 3 дня | Фабрика решений"
+  description="Ваш MVP написан нейросетями и работает нестабильно? Превратим хаос в коде в надежный продукт. Проведем аудит за 3 дня, оценим риски и подготовим Roadmap внедрения CI/CD.">
+  <section>
     <Hero />
-    <!-- <Problems /> -->
+    <Problems />
     <Audit />
     <!-- <Scale /> -->
-    <!-- <Rise /> -->
-    <!-- <Benefits /> -->
+    <Rise />
+    <Benefits />
     <Prices />
-    <!-- <Clients /> -->
     <Feedback />
     <Faq />
   </section>

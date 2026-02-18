@@ -1,8 +1,8 @@
 export const ANCHOR_IDS = {
   hero: 'hero',
   audit: 'audit',
-  cases: 'cases',
   price: 'price',
+  benefits: 'benefits',
   contacts: 'contacts',
   feedback: 'feedback',
 } as const;
@@ -15,11 +15,6 @@ export const NAV_LINKS: { label: string; href: string }[] = [
   {
     label: 'Аудит за 3 дня',
     href: '#' + ANCHOR_IDS.audit,
-  },
-
-  {
-    label: 'Кейсы',
-    href: '#' + ANCHOR_IDS.cases,
   },
   {
     label: 'Цены',

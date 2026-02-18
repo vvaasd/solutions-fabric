@@ -14,7 +14,14 @@ type FeedbackFormProps = React.HTMLAttributes<HTMLFormElement>;
 export const FeedbackForm = ({ className, ...props }: FeedbackFormProps) => {
   const methods = useForm<FeedbackFormData>({
     resolver: zodResolver(feedbackFormSchema),
-    defaultValues: { name: '', email: '', phone: '', message: '', service: '' },
+    defaultValues: {
+      name: '',
+      email: '',
+      phone: '',
+      message: '',
+      service: '',
+      repoLink: '',
+    },
     mode: 'onSubmit',
     criteriaMode: 'all',
     shouldUseNativeValidation: false,
@@ -79,7 +86,12 @@ export const FeedbackForm = ({ className, ...props }: FeedbackFormProps) => {
             placeholder="Сообщение"
             className="min-h-36"
           />
-          <Button className="w-full" type="submit" disabled={isSubmitting}>
+          <Button
+            widthFull
+            className="w-full"
+            withArrow
+            type="submit"
+            disabled={isSubmitting}>
             {!isSubmitting ? (
               'ОСТАВИТЬ ЗАЯВКУ'
             ) : (

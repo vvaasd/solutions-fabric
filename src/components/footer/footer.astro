@@ -3,7 +3,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
 import { AnchorButton } from '@/components/ui';
-import { NAV_LINKS, CONTACTS } from '@/const';
+import { NAV_LINKS, CONTACTS, ANCHOR_IDS } from '@/const';
 import { Icon } from '@/components';
 
 type Props = HTMLAttributes<'footer'>;
@@ -11,7 +11,7 @@ type Props = HTMLAttributes<'footer'>;
 const { class: className, ...props } = Astro.props;
 ---
 
-<footer class={cn('py-12', className)} {...props}>
+<footer id={ANCHOR_IDS.contacts} class={cn('container', className)} {...props}>
   <div class="flex items-center justify-between">
     <nav>
       <h4 class="text-primary mb-4 text-xs font-medium">НАВИГАЦИЯ</h4>

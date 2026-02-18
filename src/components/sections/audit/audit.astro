@@ -12,7 +12,7 @@ type Props = HTMLAttributes<'section'>;
 const { class: className, ...props } = Astro.props;
 ---
 
-<section id={ANCHOR_IDS.audit} class={cn('', className)} {...props}>
+<section id={ANCHOR_IDS.audit} class={cn('container', className)} {...props}>
   <h2 class="title">3-дневный аудит: от хаоса к плану</h2>
   <div class="mt-12 flex items-center justify-between">
     <div class="relative">
@@ -48,8 +48,10 @@ const { class: className, ...props } = Astro.props;
           ))
         }
       </ul>
-      <AnchorButton href={'/#' + ANCHOR_IDS.feedback} className="w-fit"
-        >ОБСУДИТЬ ПО ЗВОНКУ</AnchorButton
+      <AnchorButton
+        href={'#' + ANCHOR_IDS.feedback}
+        className="w-fit px-10"
+        withArrow>ОБСУДИТЬ ПО ЗВОНКУ</AnchorButton
       >
       <Icon name="growing-line" className="absolute -top-8 -right-19 -z-1" />
     </section>

@@ -11,7 +11,10 @@ const { class: className, ...props } = Astro.props;
 ---
 
 <header
-  class={cn('flex justify-between gap-6 items-center py-4', className)}
+  class={cn(
+    'max-w-desktop mx-auto flex justify-between gap-6 items-center py-4 px-30',
+    className
+  )}
   {...props}>
   <AnchorButton
     href="/"

@@ -3,17 +3,82 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
 import { FeedbackForm } from '@/components/sections/feedback/feedbackForm';
+import { ANCHOR_IDS } from '@/const';
+import { BackgroundElement } from '@/components';
 
 type Props = HTMLAttributes<'section'>;
 
 const { class: className, ...props } = Astro.props;
 ---
 
-<section class={cn('flex flex-col items-center', className)} {...props}>
+<section
+  id={ANCHOR_IDS.feedback}
+  class={cn('container flex flex-col items-center relative', className)}
+  {...props}>
   <h2 class="title text-center">Начните сегодня</h2>
   <p class="text-primary mt-8 text-center text-2xl leading-[0.9]">
     Расскажите о своём вайбкод-продукте — за 3 дня вы получите аудит
-    и&nbsp;конкретный&nbsp;план&nbsp;вывода&nbsp;в&nbsp;продакшн.
+    и&nbsp;конкретный&nbsp;план&nbsp;вывода&nbsp;в&nbsp;продакшен.
   </p>
   <FeedbackForm client:load className="mt-12" />
+
+  <BackgroundElement
+    type="icon"
+    name="bg-triangle-1"
+    offsetX={520}
+    offsetY={580}
+    width={250}
+    rotate={96}
+  />
+  <BackgroundElement
+    type="icon"
+    name="bg-ellipse-1"
+    offsetX={420}
+    offsetY={370}
+    width={333}
+    rotate={20}
+  />
+  <BackgroundElement
+    type="icon"
+    name="bg-star-1"
+    offsetX={450}
+    offsetY={100}
+    width={360}
+    rotate={26}
+  />
+
+  <BackgroundElement
+    type="icon"
+    name="bg-ellipse-1"
+    offsetX={-370}
+    offsetY={300}
+    width={333}
+    rotate={-6}
+  />
+  <BackgroundElement
+    type="icon"
+    name="bg-triangle-1"
+    offsetX={-420}
+    offsetY={180}
+    width={250}
+    rotate={150}
+  />
+  <BackgroundElement
+    type="icon"
+    name="bg-star-1"
+    offsetX={-500}
+    offsetY={500}
+    width={360}
+    rotate={-35}
+  />
+  <BackgroundElement
+    type="radial"
+    offsetX={0}
+    offsetY={-150}
+    width="1500px"
+    height="1500px"
+    colorFrom="#402B20"
+    colorTo="transparent"
+    opacity={0.6}
+  />
 </section>

@@ -2,5 +2,7 @@ export { Icon } from './icon';
 export { Header } from './header';
 export { Footer } from './footer';
 export { Marquee } from './marquee';
+export { Bordered } from './bordered';
+export { BackgroundElement } from './backgroundElement';
 
 export * from './sections';

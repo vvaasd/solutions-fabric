@@ -2,10 +2,87 @@
 // import styles from './benefits.module.css';
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
+import { BackgroundElement, Marquee } from '@/components';
+import { STACK, BENEFITS } from '@/components/sections/benefits/benefits.const';
+import { AnchorButton } from '@/components/ui';
+import { ANCHOR_IDS } from '@/const';
 
-type Props = HTMLAttributes<'div'>;
+type Props = HTMLAttributes<'section'>;
 
 const { class: className, ...props } = Astro.props;
 ---
 
-<div class={cn('', className)} {...props}></div>
+<section
+  id={ANCHOR_IDS.benefits}
+  class={cn('container relative px-0!', className)}
+  {...props}>
+  <div class="flex justify-center gap-12">
+    <div class="flex flex-col gap-4">
+      <h2 class="title max-w-110">Фабрика решений = ваш&nbsp;devops-партнёр</h2>
+      <div class="flex gap-4">
+        <div class="text-primary leading-[0.9]">
+          <div class="text-[80px] font-bold">20+</div>
+          <div class="text-[32px]">аудитов</div>
+        </div>
+        <div class="text-primary leading-[0.9]">
+          <div class="text-[80px] font-bold">60%</div>
+          <div class="text-[32px]">retention</div>
+        </div>
+      </div>
+      <AnchorButton href={'#' + ANCHOR_IDS.feedback} withArrow className="px-16"
+        >ЗАКАЗАТЬ АУДИТ</AnchorButton
+      >
+    </div>
+    <ul class="flex shrink-0 flex-col gap-8">
+      {
+        BENEFITS.map(({ title, icon, text }) => (
+          <li class="flex items-center gap-3">
+            <div class="text-[40px] leading-none">{icon}</div>
+            <div class="leading-none">
+              <p class="text-primary text-[38px] font-bold">{title}</p>
+              <p class="mt-2 text-xl font-light">{text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <Marquee class="mt-12">
+    <ul class="flex">
+      {
+        STACK.map((item) => (
+          <li class="text-secondary/15 mr-8 text-5xl leading-[1.1] font-bold">
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+  </Marquee>
+  <BackgroundElement
+    type="icon"
+    name="bg-ellipse-1"
+    offsetX={-700}
+    offsetY={140}
+    width={333}
+    rotate={0}
+  />
+  <BackgroundElement
+    type="icon"
+    name="bg-triangle-1"
+    offsetX={-600}
+    offsetY={0}
+    width={250}
+    rotate={90}
+  />
+  <BackgroundElement
+    type="radial"
+    offsetX={-750}
+    offsetY={-400}
+    width="1300px"
+    height="1300px"
+    colorFrom="#373629"
+    colorTo="transparent"
+    opacity={0.8}
+  />
+</section>
