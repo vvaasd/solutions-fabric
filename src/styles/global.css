@@ -9,7 +9,7 @@
 
   body {
     @apply font-family text-foreground bg-background transition-colors;
-    @apply min-w-desktop scroll-smooth;
+    @apply scroll-smooth;
   }
 
   button:not(:disabled),
@@ -19,9 +19,10 @@
 }
 
 .container {
-  @apply max-w-desktop mx-auto px-30 py-15;
+  @apply max-w-desktop mx-auto min-w-[320px] px-30 py-15;
+  @apply max-desktop:max-w-mobile max-desktop:py-8 max-desktop:px-4;
 }
 
-.test {
-  @apply rounded-full border border-red-900;
+.title {
+  @apply max-desktop:text-base max-desktop:text-center text-[44px] leading-[0.9] font-bold tracking-tight;
 }

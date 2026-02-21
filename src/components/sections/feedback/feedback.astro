@@ -16,12 +16,17 @@ const { class: className, ...props } = Astro.props;
   class={cn('container flex flex-col items-center relative', className)}
   {...props}>
   <h2 class="title text-center">Начните сегодня</h2>
-  <p class="text-primary mt-8 text-center text-2xl leading-[0.9]">
-    Расскажите о своём вайбкод-продукте — за 3 дня вы получите аудит
-    и&nbsp;конкретный&nbsp;план&nbsp;вывода&nbsp;в&nbsp;продакшен.
-  </p>
-  <FeedbackForm client:load className="mt-12" />
-
+  <div>
+    <p
+      class="text-primary max-desktop:mt-2 max-desktop:text-xs mt-8 text-center text-2xl leading-[0.9]">
+      Расскажите о своём вайбкод-продукте* — за 3 дня вы получите аудит
+      и&nbsp;конкретный&nbsp;план&nbsp;вывода&nbsp;в&nbsp;продакшен.<br /><br
+      /><span class="text-foreground max-desktop:text-[10px] text-xl"
+        >* — после подписания NDA</span
+      >
+    </p>
+  </div>
+  <FeedbackForm client:load className="max-desktop:mt-4 mt-6" />
   <BackgroundElement
     type="icon"
     name="bg-triangle-1"

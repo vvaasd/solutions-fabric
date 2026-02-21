@@ -11,30 +11,38 @@ const { class: className, ...props } = Astro.props;
 ---
 
 <section class={cn('container relative', className)} {...props}>
-  <h2 class="title max-w-[500px] leading-[1.16]!">
+  <h2 class="title max-desktop:text-base! max-w-[500px] leading-[1.16]!">
     Когда пора звать продакшн-инженеров
   </h2>
-  <div class="mt-10 flex justify-between">
-    <div class="relative mb-10 ml-20">
-      <ul class="flex flex-col">
+  <div
+    class="max-desktop:flex-col max-desktop:gap-12 max-desktop:mt-8 mt-10 flex justify-between">
+    <div class="max-desktop:ml-0 relative mb-10 ml-20">
+      <ul class="max-desktop:pl-20 flex flex-col">
         {
           REASONS.map((item, index) => (
             <li
               class={cn('relative', {
-                'rotate-15': index === 0,
-                'mt-12 ml-12': index === 1,
-                'mt-6 ml-39 -rotate-15': index === 2,
-                'mt-6 ml-30 -rotate-8': index === 3,
-                'mt-8 ml-50 rotate-20': index === 4,
+                'max-desktop:ml-15 max-desktop:mt-6 mt-4 rotate-15':
+                  index === 0,
+                'max-desktop:mt-4 max-desktop:ml-22 mt-12 ml-12': index === 1,
+                'max-desktop:mt-5 max-desktop:ml-32 mt-6 ml-39 -rotate-15':
+                  index === 2,
+                'max-desktop:mt-8 max-desktop:ml-24 mt-6 ml-30 -rotate-8':
+                  index === 3,
+                'max-desktop:mt-14 max-desktop:ml-40 mt-8 ml-50 rotate-20':
+                  index === 4,
               })}>
               <Bordered
+                client:load
                 cutOffset={{
                   from: 'bottom',
                   offsetValue: '26px',
+                  mobileOffsetValue: '25%',
                 }}
+                mobileCutHeight="50%"
                 cutHeight="54px"
-                className="pr-2 py-8 bg-black/60">
-                <p class="line-clamp-2 min-h-10 max-w-[280px] leading-5 text-balance whitespace-pre-line">
+                className="pr-2 py-8 max-desktop:py-4 bg-black/60">
+                <p class="max-desktop:text-[8px] max-desktop:min-h-5 max-desktop:leading-[10px] line-clamp-2 min-h-10 max-w-[280px] leading-5 text-balance whitespace-pre-line">
                   {item}
                 </p>
               </Bordered>
@@ -42,45 +50,68 @@ const { class: className, ...props } = Astro.props;
           ))
         }
       </ul>
-      <Icon name="house" className="absolute top-23 -left-40 -z-10" />
+      <div>
+        <Icon
+          name="house"
+          className="max-desktop:w-[288px] max-desktop:left-0 max-desktop:top-12 absolute top-23 -left-40 -z-10"
+        />
+      </div>
     </div>
-    <div class="grid grid-cols-[284px_182px] gap-x-2 gap-y-5">
-      {
-        ISSUES.map(({ title, Text }, index) => {
-          const isOdd = index % 2 !== 0;
-
-          const indexEl = (
-            <div
-              class={cn('text-primary text-right text-8xl font-bold', {
-                'text-left': !isOdd,
-              })}>
-              {index + 1}
-            </div>
-          );
-
-          return (
-            <>
-              {isOdd && indexEl}
-
-              <div class="self-center">
-                <h3
-                  class={cn('text-xl leading-none font-bold', {
-                    'text-right': !isOdd,
-                  })}>
-                  {title}
-                </h3>
-                <p
-                  class={cn('text-foreground/98 mt-2 leading-[1.16]', {
-                    'text-right': !isOdd,
-                  })}>
-                  <Text />
-                </p>
-              </div>
-              {!isOdd && indexEl}
-            </>
-          );
-        })
-      }
+    <div>
+      <p
+        class="max-desktop:text-base max-desktop:mb-3 mb-8 text-center text-2xl font-bold">
+        Типичные проблемы<br /><span class="font-second text-primary"
+          >vibecode</span
+        >-продуктов
+      </p>
+      <div class="flex justify-center">
+        <div
+          class="max-desktop:gap-y-3 max-desktop:gap-x-1 max-desktop:grid-cols-[138px_80px] grid grid-cols-[284px_182px] gap-x-2 gap-y-5">
+          {
+            ISSUES.map(({ title, Text }, i) => {
+              const index = i + 1;
+              const isOdd = index % 2 !== 0;
+              const indexEl = (
+                <div
+                  class={cn(
+                    'text-primary max-desktop:text-[60px] text-right text-8xl font-bold',
+                    {
+                      'text-left': isOdd,
+                    }
+                  )}>
+                  {index}
+                </div>
+              );
+              return (
+                <>
+                  {!isOdd && indexEl}
+                  <div class="self-center">
+                    <h3
+                      class={cn(
+                        'max-desktop:text-xs text-xl leading-none font-bold',
+                        {
+                          'text-right': isOdd,
+                        }
+                      )}>
+                      {title}
+                    </h3>
+                    <p
+                      class={cn(
+                        'text-foreground/98 max-desktop:text-[10px] mt-2 leading-[1.16]',
+                        {
+                          'text-right': isOdd,
+                        }
+                      )}>
+                      <Text />
+                    </p>
+                  </div>
+                  {isOdd && indexEl}
+                </>
+              );
+            })
+          }
+        </div>
+      </div>
     </div>
   </div>
   <BackgroundElement

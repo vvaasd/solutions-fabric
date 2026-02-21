@@ -65,8 +65,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       </main>
       <Footer />
       <BackgroundElement
+        desktopOnly={false}
         noTranslate
-        class="top-0! left-0!"
+        class="top-0! left-0! h-[900px] w-full"
         type="linear"
         width="100%"
         height="900px"
@@ -75,11 +76,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         colorTo="transparent"
       />
       <BackgroundElement
+        desktopOnly={false}
         noTranslate
-        class="top-0! left-0!"
+        class="top-0! left-0! h-[100px] w-full"
         type="linear"
-        width="100%"
-        height="100px"
         colorFrom="#000"
         colorVia="#000"
         colorTo="transparent"

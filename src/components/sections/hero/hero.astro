@@ -14,15 +14,16 @@ const { class: className, ...props } = Astro.props;
 
 <div
   class={cn(
-    'container min-h-[calc(100dvh-76px-60px)] flex flex-col justify-center',
+    'container min-h-[calc(100dvh-76px-60px)] max-desktop:min-h-[calc(100dvh-68px)] flex flex-col justify-center',
     className
   )}
   {...props}>
-  <h1 class="text-center text-[60px] leading-[1.16] font-bold">
-    Выводим <span class="font-second text-primary">vibecode</span> в стабильный продакшен
-    за 3 дня аудита
+  <h1
+    class="max-desktop:text-2xl text-center text-[60px] leading-[1.16] font-bold">
+    Выводим <span class="font-second text-primary">vibecode</span> в&nbsp;стабильный
+    продакшен за&nbsp;3&nbsp;дня аудита
   </h1>
-  <ul class="mt-8 flex items-center justify-center gap-4">
+  <ul class="max-desktop:hidden mt-8 flex items-center justify-center gap-4">
     {
       STEPS.map(({ text, title }, index) => {
         const isLast = index === STEPS.length - 1;
@@ -46,12 +47,25 @@ const { class: className, ...props } = Astro.props;
       })
     }
   </ul>
-  <div class="mt-12 mb-18 flex justify-center gap-6 font-light">
-    <AnchorButton withArrow href={'#' + ANCHOR_IDS.feedback}
-      >ЗАКАЗАТЬ АУДИТ</AnchorButton
+  <p class="desktop:hidden mt-4 text-center text-xs">
+    Аудит целей, кода, infra + CI/CD, мониторинг, рост. Опыт
+    CRM/B2B/стриминг/ML/CV. 20+ продуктов стабилизировано.
+  </p>
+  <div
+    class="max-desktop:my-6 max-desktop:flex-col mt-12 mb-18 flex justify-center gap-6 font-light">
+    <AnchorButton
+      client:load
+      className="max-desktop:w-full"
+      withArrow
+      href={'#' + ANCHOR_IDS.feedback}
+      borderClassName="max-desktop:w-full">ЗАКАЗАТЬ АУДИТ</AnchorButton
     >
-    <AnchorButton withArrow href={'#' + ANCHOR_IDS.audit}
-      >ПОДРОБНЕЕ</AnchorButton
+    <AnchorButton
+      client:load
+      className="max-desktop:w-full"
+      borderClassName="max-desktop:w-full"
+      withArrow
+      href={'#' + ANCHOR_IDS.audit}>ПОДРОБНЕЕ</AnchorButton
     >
   </div>
 

@@ -1,5 +1,6 @@
 // import styles from './bordered.module.css';
 import { Icon } from '@/components';
+import { useResize } from '@/hooks';
 import { cn } from '@/lib';
 
 type BorderedProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -7,8 +8,10 @@ type BorderedProps = React.HTMLAttributes<HTMLDivElement> & {
   cutOffset?: {
     from: 'top' | 'bottom';
     offsetValue: string;
+    mobileOffsetValue: string;
   };
   cutHeight?: string;
+  mobileCutHeight?: string;
   withArrow?: boolean;
 };
 
@@ -17,17 +20,27 @@ export const Bordered = ({
   cutOffset = {
     from: 'bottom',
     offsetValue: '16px',
+    mobileOffsetValue: '8px',
   },
   cutHeight = '28px',
+  mobileCutHeight = '12px',
   withArrow,
   className,
   children,
   ...props
 }: BorderedProps) => {
+  const { screenType } = useResize();
+
+  const isMobile = screenType === 'mobile';
+
   const cssVars = {
-    '--segment-h': cutHeight,
-    '--offset-h': cutOffset.offsetValue,
+    '--segment-h': isMobile ? mobileCutHeight : cutHeight,
+    '--offset-h': isMobile
+      ? cutOffset.mobileOffsetValue
+      : cutOffset.offsetValue,
   } as React.CSSProperties;
+  console.log(cssVars);
+
   return (
     <div
       style={{ ...cssVars }}
@@ -50,10 +63,10 @@ export const Bordered = ({
       {withArrow && (
         <Icon
           name="arrow-top-right"
-          className={cn('absolute left-0', {
+          className={cn('max-desktop:h-2 absolute', {
             'left-0': cutSide === 'left',
             'right-0 -scale-x-100': cutSide === 'right',
-            'bottom-[calc(var(--offset-h)+(var(--segment-h)/2)-10px)]':
+            'bottom-[calc(var(--offset-h)+(var(--segment-h)/2)-4px)]':
               cutOffset.from === 'bottom',
             'top-[calc(var(--offset-h)+(var(--segment-h)/2)-10px)]':
               cutOffset.from === 'top',

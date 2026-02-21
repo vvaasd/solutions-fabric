@@ -24,7 +24,7 @@ export function Button({
     <Comp
       data-slot="button"
       className={cn(
-        { 'border-none': withArrow },
+        { 'border-none': withArrow, 'opacity-50': props.disabled },
         buttonVariants({ variant, size, className })
       )}
       {...props}
@@ -32,7 +32,15 @@ export function Button({
   );
 
   return withArrow ? (
-    <Bordered withArrow={withArrow} className={widthFull ? 'w-full' : ''}>
+    <Bordered
+      withArrow={withArrow}
+      mobileCutHeight="12px"
+      cutOffset={{
+        from: 'bottom',
+        offsetValue: '16px',
+        mobileOffsetValue: '8px',
+      }}
+      className={widthFull ? 'w-full' : ''}>
       {CompWithProps}
     </Bordered>
   ) : (

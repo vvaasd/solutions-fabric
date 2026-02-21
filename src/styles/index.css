@@ -4,7 +4,3 @@
 @import './global.css';
 
 @custom-variant dark (&:is(.dark *));
-
-.title {
-  @apply text-[44px] leading-[0.9] font-bold tracking-tight;
-}

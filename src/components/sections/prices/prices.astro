@@ -17,18 +17,25 @@ const { class: className, ...props } = Astro.props;
   {...props}>
   <div class="flex items-center justify-center gap-8">
     <h2 class="title">Прозрачные цены</h2>
-    <AnchorButton href={'#' + ANCHOR_IDS.feedback} withArrow className="px-10"
-      >РАССЧИТАТЬ ПРОЕКТ</AnchorButton
+    <AnchorButton
+      borderClassName="max-desktop:hidden"
+      href={'#' + ANCHOR_IDS.feedback}
+      withArrow
+      className="max-desktop:hidden px-10">РАССЧИТАТЬ ПРОЕКТ</AnchorButton
     >
   </div>
-  <ul class="mt-14 flex gap-20">
+  <ul class="max-desktop:gap-10 max-desktop:mt-6 mt-14 flex gap-20">
     {
       SERVICES.map(({ title, items }) => (
         <li>
-          <h4 class="text-primary text-2xl font-medium">{title}</h4>
-          <ul class="mt-6 flex flex-col gap-4">
+          <h4 class="text-primary max-desktop:text-[9px] text-2xl font-medium">
+            {title}
+          </h4>
+          <ul class="max-desktop:gap-2 max-desktop:mt-4 mt-6 flex flex-col gap-4">
             {items.map((item) => (
-              <li class="text-foreground/98 text-xl">{item}</li>
+              <li class="text-foreground/98 max-desktop:text-[8px] text-xl">
+                {item}
+              </li>
             ))}
           </ul>
         </li>

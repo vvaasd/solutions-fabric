@@ -26,6 +26,7 @@ type Props = {
   colorTo?: string;
   class?: string;
   noTranslate?: boolean;
+  desktopOnly?: boolean;
 };
 
 const {
@@ -43,6 +44,7 @@ const {
   colorVia = '',
   class: className,
   noTranslate,
+  desktopOnly = true,
 } = Astro.props;
 
 // 1. Формируем стили позиционирования
@@ -61,14 +63,9 @@ let backgroundStyle = '';
 if (type === 'radial') {
   // Радиальный: от центра к краям
   backgroundStyle = `radial-gradient(closest-side, ${colorFrom}, ${colorTo})`;
-  // Если размеры не переданы для пятна, ставим дефолт
-  if (!sizeStyle.width) sizeStyle.width = '600px';
-  if (!sizeStyle.height) sizeStyle.height = '600px';
 } else if (type === 'linear') {
   // Линейный: сверху вниз
   backgroundStyle = `linear-gradient(180deg, ${colorFrom}, ${colorVia ? colorVia + ', ' : ''}${colorTo})`;
-  if (!sizeStyle.width) sizeStyle.width = '100%';
-  if (!sizeStyle.height) sizeStyle.height = '400px';
 }
 ---
 
@@ -76,7 +73,11 @@ if (type === 'radial') {
   class:list={[
     'pointer-events-none absolute top-0 left-1/2 -z-100 select-none',
     // Применяем blur только если это не иконка (или если явно хотим размыть иконку)
-    { [blur]: type !== 'icon', ['-z-10']: type !== 'icon' },
+    {
+      [blur]: type !== 'icon',
+      ['-z-10']: type !== 'icon',
+      'max-desktop:hidden': desktopOnly,
+    },
     className,
   ]}
   style={{

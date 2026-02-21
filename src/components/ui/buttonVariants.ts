@@ -10,7 +10,7 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: `text-xl border border-primary text-foreground shadow-button hover:text-primary leading-none`,
+        default: `text-xl border border-primary text-foreground shadow-button hover:text-primary leading-none max-desktop:text-xs`,
         link: 'text-foreground text-xs no-underline hover:text-primary',
         icon: 'text-foreground hover:text-primary',
         ghost: 'bg-transparent',
@@ -24,7 +24,7 @@ export const buttonVariants = cva(
           'bg-secondary text-secondary-foreground hover:bg-secondary/80',
       },
       size: {
-        default: 'px-8 py-5',
+        default: 'px-8 py-5 max-desktop:py-2',
         sm: 'px-8 py-2.5 text-xs',
         lg: 'px-9 py-6 text-2xl',
         none: '',

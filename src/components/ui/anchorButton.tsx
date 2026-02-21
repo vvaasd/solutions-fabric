@@ -8,9 +8,13 @@ export function AnchorButton({
   variant,
   size,
   withArrow,
+  borderClassName,
   ...props
 }: React.ComponentProps<'a'> &
-  VariantProps<typeof buttonVariants> & { withArrow?: boolean }) {
+  VariantProps<typeof buttonVariants> & {
+    withArrow?: boolean;
+    borderClassName?: string;
+  }) {
   const comp = (
     <a
       data-slot="button"
@@ -22,5 +26,19 @@ export function AnchorButton({
     />
   );
 
-  return withArrow ? <Bordered withArrow={withArrow}>{comp}</Bordered> : comp;
+  return withArrow ? (
+    <Bordered
+      className={borderClassName}
+      mobileCutHeight="12px"
+      cutOffset={{
+        from: 'bottom',
+        offsetValue: '16px',
+        mobileOffsetValue: '8px',
+      }}
+      withArrow={withArrow}>
+      {comp}
+    </Bordered>
+  ) : (
+    comp
+  );
 }

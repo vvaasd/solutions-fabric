@@ -69,7 +69,7 @@ export const FeedbackForm = ({ className, ...props }: FeedbackFormProps) => {
         className={cn('max-w-[288px]', className)}
         onSubmit={handleSubmit(onSubmit, onValidationError)}
         {...props}>
-        <div className="flex flex-col gap-6">
+        <div className="max-desktop:gap-5 flex flex-col gap-6">
           <RHFInput<FeedbackFormData> name="name" placeholder="Имя *" />
           <RHFInput<FeedbackFormData> name="phone" placeholder="Телефон  *" />
           <RHFInput<FeedbackFormData>

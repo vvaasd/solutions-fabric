@@ -4,6 +4,7 @@ import { cn } from '@/lib';
 import { Icon } from '@/components';
 import { ANCHOR_IDS, NAV_LINKS } from '@/const';
 import { AnchorButton } from '@/components/ui';
+import { MobileNav } from '@/components/header/mobileNav';
 
 type Props = HTMLAttributes<'header'>;
 
@@ -12,7 +13,7 @@ const { class: className, ...props } = Astro.props;
 
 <header
   class={cn(
-    'max-w-desktop mx-auto flex justify-between gap-6 items-center py-4 px-30',
+    'max-w-desktop max-desktop:max-w-mobile mx-auto flex justify-between gap-6 items-center py-4 px-30 max-desktop:px-8',
     className
   )}
   {...props}>
@@ -21,9 +22,9 @@ const { class: className, ...props } = Astro.props;
     variant="ghost"
     size="none"
     aria-label="Фабрика решениий">
-    <Icon name="logo" className="h-11" />
+    <Icon name="logo" className="max-desktop:h-9 h-11" />
   </AnchorButton>
-  <nav>
+  <nav class="max-desktop:hidden">
     <ul class="flex gap-6">
       {
         NAV_LINKS.map(({ href, label }) => (
@@ -32,7 +33,7 @@ const { class: className, ...props } = Astro.props;
               variant={'link'}
               size={'none'}
               href={href}
-              className="uppercase">
+              className="uppercase ">
               {label}
             </AnchorButton>
           </li>
@@ -40,7 +41,12 @@ const { class: className, ...props } = Astro.props;
       }
     </ul>
   </nav>
-  <AnchorButton href={'#' + ANCHOR_IDS.feedback} size="sm"
-    >ЗАКАЗАТЬ АУДИТ</AnchorButton
+  <AnchorButton
+    href={'#' + ANCHOR_IDS.feedback}
+    size="sm"
+    className="max-desktop:hidden">ЗАКАЗАТЬ АУДИТ</AnchorButton
   >
+  <div class="desktop:hidden">
+    <MobileNav client:visible />
+  </div>
 </header>

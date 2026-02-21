@@ -13,31 +13,46 @@ const { class: className, ...props } = Astro.props;
 ---
 
 <section
-  class={cn('container flex gap-10 flex-col items-center relative', className)}
+  class={cn(
+    'container flex gap-10 max-desktop:gap-4 flex-col items-center relative',
+    className
+  )}
   {...props}>
   <div class="flex items-center gap-16">
     <h2 class="title">Из прототипа в продакшен</h2>
-    <AnchorButton href={'#' + ANCHOR_IDS.benefits} withArrow className="px-10"
-      >О НАС</AnchorButton
+    <AnchorButton
+      href={'#' + ANCHOR_IDS.benefits}
+      withArrow
+      className="max-desktop:hidden px-10"
+      borderClassName="max-desktop:hidden">О НАС</AnchorButton
     >
   </div>
-  <ul class="grid grid-cols-[370px_370px] gap-8">
+  <ul
+    class="max-desktop:grid-cols-1 max-desktop:gap-2 grid grid-cols-[370px_370px] gap-8">
     {
       METRICS.map(({ title, subTitle, before, after }) => (
-        <li class="relative pt-8 pb-6">
+        <li class="max-desktop:pt-6 max-desktop:pb-5 relative pt-8 pb-6">
           <div class="text-primary flex items-end leading-none">
-            <h3 class="text-[48px] font-bold">{title}</h3>
-            <p class="text-lg font-medium">{subTitle}</p>
+            <h3 class="max-desktop:text-xl text-[48px] leading-none font-bold">
+              {title}
+            </h3>
+            <p class="max-desktop:text-xs text-lg font-medium"> {subTitle}</p>
           </div>
-          <div class="mt-2 flex flex-col gap-1 px-6 text-lg font-light">
+          <div class="max-desktop:text-[10px] max-desktop:mt-1 mt-2 flex flex-col gap-1 px-6 text-lg font-light">
             <p class="text-end">{after}</p>
-            <Icon name="line-1" />
+            <Icon name="line-1" className="max-desktop:h-[22px]" />
             <p class="">{before}</p>
           </div>
           <div />
           <Bordered
+            client:load
             className="absolute! h-[calc(100%-24px)] w-[calc(100%-24px)] m-3 top-0 left-0 -z-1"
-            cutOffset={{ from: 'top', offsetValue: '16px' }}
+            cutOffset={{
+              from: 'top',
+              offsetValue: '16px',
+              mobileOffsetValue: '10px',
+            }}
+            mobileCutHeight="24px"
             cutHeight="56px"
           />
         </li>
