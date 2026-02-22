@@ -39,7 +39,6 @@ export const Bordered = ({
       ? cutOffset.mobileOffsetValue
       : cutOffset.offsetValue,
   } as React.CSSProperties;
-  console.log(cssVars);
 
   return (
     <div

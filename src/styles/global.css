@@ -26,3 +26,6 @@
 .title {
   @apply max-desktop:text-base max-desktop:text-center text-[44px] leading-[0.9] font-bold tracking-tight;
 }
+.test {
+  @apply rounded-full border-2 border-red-500;
+}

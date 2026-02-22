@@ -2,10 +2,76 @@
 // import styles from './clients.module.css';
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
+import { CLIENTS } from '@/components/sections/clients/clients.const';
+import { BackgroundElement, Bordered } from '@/components';
 
-type Props = HTMLAttributes<'div'>;
+type Props = HTMLAttributes<'section'>;
 
 const { class: className, ...props } = Astro.props;
 ---
 
-<div class={cn('', className)} {...props}></div>
+<section class={cn('container relative', className)} {...props}>
+  <h2 class="title text-center">Что говорят клиенты</h2>
+
+  <ul
+    class="max-desktop:flex-col max-desktop:mt-3 max-desktop:gap-2 mt-9 flex items-center justify-center gap-8">
+    {
+      CLIENTS.map(({ title, text }) => (
+        <li class="max-desktop:pt-6 max-desktop:pb-5 desktop:w-[328px] desktop:h-45 max-desktop:gap-4 relative pt-8 pb-6">
+          <div class="max-desktop:gap-4 flex h-full flex-col justify-between gap-1">
+            <h3 class="max-desktop:text-xl text-primary order-2 mb-2 text-2xl leading-none font-bold">
+              {title}
+            </h3>
+            <p class="max-desktop:text-base mr-4 ml-6 text-xl leading-none font-light">
+              {text}
+            </p>
+          </div>
+          <Bordered
+            client:load
+            className="absolute! h-[calc(100%-24px)] w-[calc(100%-24px)] m-3 top-0 left-0 -z-1"
+            cutOffset={{
+              from: 'bottom',
+              offsetValue: '16px',
+              mobileOffsetValue: '14px',
+            }}
+            mobileCutHeight="24px"
+            cutHeight="32px"
+          />
+        </li>
+      ))
+    }
+  </ul>
+  <BackgroundElement
+    type="icon"
+    name="bg-ellipse-1"
+    offsetX={700}
+    offsetY={-100}
+    width={350}
+    rotate={150}
+  />
+  <BackgroundElement
+    type="icon"
+    name="bg-triangle-1"
+    offsetX={630}
+    offsetY={150}
+    width={250}
+    rotate={150}
+  />
+
+  <BackgroundElement
+    type="icon"
+    name="bg-ellipse-1"
+    offsetX={-550}
+    offsetY={250}
+    width={200}
+    rotate={150}
+  />
+  <BackgroundElement
+    type="icon"
+    name="bg-triangle-1"
+    offsetX={-610}
+    offsetY={-10}
+    width={300}
+    rotate={130}
+  />
+</section>
