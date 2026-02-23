@@ -17,21 +17,24 @@ const { class: className, ...props } = Astro.props;
     <div
       class="max-desktop:flex-col max-desktop:gap-5 flex justify-center gap-12">
       <div class="flex flex-col gap-4">
-        <h2 class="title max-w-110">
+        <h2
+          class="title intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth max-w-110">
           Фабрика решений = ваш&nbsp;devops-партнёр
         </h2>
         <div class="max-desktop:hidden flex gap-4">
-          <div class="text-primary leading-[0.9]">
+          <div
+            class="text-primary intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth leading-[0.9]">
             <div class="text-[80px] font-bold">20+</div>
             <div class="text-[32px]">аудитов</div>
           </div>
-          <div class="text-primary leading-[0.9]">
+          <div
+            class="text-primary intersect-once intersect:motion-delay-150 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth leading-[0.9]">
             <div class="text-[80px] font-bold">60%</div>
             <div class="text-[32px]">retention</div>
           </div>
         </div>
         <AnchorButton
-          borderClassName="max-desktop:hidden"
+          borderClassName="intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth max-desktop:hidden mt-4"
           href={'#' + ANCHOR_IDS.feedback}
           withArrow
           className="max-desktop:hidden px-16">ЗАКАЗАТЬ АУДИТ</AnchorButton
@@ -40,7 +43,7 @@ const { class: className, ...props } = Astro.props;
       <ul class="max-desktop:gap-4 flex shrink-0 flex-col gap-8">
         {
           BENEFITS.map(({ title, icon, text }) => (
-            <li class="max-desktop:gap-1 flex items-center gap-3">
+            <li class="intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 intersect:motion-delay-200 max-desktop:gap-1 flex items-center gap-3">
               <div class="max-desktop:text-xl text-[40px] leading-none">
                 {icon}
               </div>
@@ -57,7 +60,7 @@ const { class: className, ...props } = Astro.props;
         }
       </ul>
       <div
-        class="desktop:hidden max-desktop:flex-col max-desktop:gap-1 absolute right-4 bottom-20 flex gap-4">
+        class="desktop:hidden max-desktop:flex-col max-desktop:gap-1 intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 intersect:motion-delay-200 absolute right-4 bottom-20 flex gap-4">
         <div class="text-primary leading-[0.9]">
           <div
             class="max-desktop:text-4xl max-desktop:text-right text-[80px] font-bold">
@@ -78,7 +81,7 @@ const { class: className, ...props } = Astro.props;
         </div>
       </div>
       <AnchorButton
-        borderClassName="w-full desktop:hidden"
+        borderClassName="intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth w-full desktop:hidden"
         href={'#' + ANCHOR_IDS.feedback}
         withArrow
         className="desktop:hidden w-full px-16">ЗАКАЗАТЬ АУДИТ</AnchorButton

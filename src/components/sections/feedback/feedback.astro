@@ -15,10 +15,13 @@ const { class: className, ...props } = Astro.props;
   id={ANCHOR_IDS.feedback}
   class={cn('container flex flex-col items-center relative', className)}
   {...props}>
-  <h2 class="title text-center">Начните сегодня</h2>
+  <h2
+    class="title intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth text-center">
+    Начните сегодня
+  </h2>
   <div>
     <p
-      class="text-primary max-desktop:mt-2 max-desktop:text-xs mt-8 text-center text-2xl leading-[0.9]">
+      class="intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth text-primary max-desktop:mt-2 max-desktop:text-xs mt-8 text-center text-2xl leading-[0.9]">
       Расскажите о своём вайбкод-продукте* — за 3 дня вы получите аудит
       и&nbsp;конкретный&nbsp;план&nbsp;вывода&nbsp;в&nbsp;продакшен.<br /><br
       /><span class="text-foreground max-desktop:text-[10px] text-xl"
@@ -26,7 +29,11 @@ const { class: className, ...props } = Astro.props;
       >
     </p>
   </div>
-  <FeedbackForm client:load className="max-desktop:mt-4 mt-6" />
+  <FeedbackForm
+    client:load
+    suppressHydrationWarning
+    className="intersect-once intersect:motion-delay-300 not-intersect:opacity-0 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth max-desktop:mt-4 mt-6"
+  />
   <BackgroundElement
     type="icon"
     name="bg-triangle-1"

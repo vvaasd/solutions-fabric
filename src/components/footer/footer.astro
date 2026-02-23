@@ -52,13 +52,17 @@ const { class: className, ...props } = Astro.props;
           CONTACTS.map(({ href, label, insteadHref }) => (
             <li class="max-desktop:text-[10px] max-desktop:text-end text-xs font-light">
               {label}
-              <AnchorButton
-                variant={'link'}
-                size={'none'}
-                href={href}
-                className="underline max-desktop:text-[10px] ">
-                {insteadHref}
-              </AnchorButton>
+              {insteadHref && (
+                <AnchorButton
+                  variant={'link'}
+                  size={'none'}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline max-desktop:text-[10px] ">
+                  {insteadHref}
+                </AnchorButton>
+              )}
             </li>
           ))
         }
@@ -68,7 +72,11 @@ const { class: className, ...props } = Astro.props;
   <div class="bg-primary max-desktop:mb-1 my-8 h-px w-full"></div>
   <div class="flex justify-between text-xs text-[8px] font-light text-white/80">
     <div>©2026 Фабрика решений</div>
-    <AnchorButton href="/" variant="ghost" size="none" className="underline">
+    <AnchorButton
+      href="/policy"
+      variant="ghost"
+      size="none"
+      className="underline">
       Политика конфиденциальности
     </AnchorButton>
   </div>

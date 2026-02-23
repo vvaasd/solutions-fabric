@@ -26,21 +26,22 @@ export const NAV_LINKS: { label: string; href: string }[] = [
   },
 ];
 
-export const CONTACTS: { label: string; href: string; insteadHref: string }[] =
-  [
-    {
-      label: 'VK: ',
-      insteadHref: 'vk.com/sofateam',
-      href: 'vk.com/sofateam',
-    },
-    {
-      label: 'Telegram: ',
-      insteadHref: '@sofateam',
-      href: '@sofateam',
-    },
-    {
-      label: 'Email: ',
-      insteadHref: 'info@sofateam.ru',
-      href: 'mailto:info@sofateam.ru',
-    },
-  ];
+export const CONTACTS: {
+  label: string;
+  href?: string;
+  insteadHref?: string;
+}[] = [
+  {
+    label: 'VK: ',
+    insteadHref: 'vk.ru/sofateam',
+    href: 'https://vk.ru/sofateam',
+  },
+  {
+    label: 'Телефон: ',
+    insteadHref: '+7(965)-896-80-11',
+    href: 'tel:+79658968011',
+  },
+  {
+    label: 'Email: welcome@solutionfactory.ru',
+  },
+];

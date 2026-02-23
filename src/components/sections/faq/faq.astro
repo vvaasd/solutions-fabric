@@ -14,9 +14,11 @@ const { class: className, ...props } = Astro.props;
 <section
   class={cn('container relative flex flex-col items-center', className)}
   {...props}>
-  <h2 class="title text-center">FAQ</h2>
+  <h2
+    class="title intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth text-center">
+    FAQ
+  </h2>
   <FaqAccordion client:visible />
-
   <BackgroundElement
     type="radial"
     offsetX={860}

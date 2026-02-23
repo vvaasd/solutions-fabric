@@ -7,6 +7,7 @@ import {
   AccordionContent,
   Accordion,
 } from '@/components/ui';
+import { cn } from '@/lib';
 
 export const FaqAccordion = () => {
   return (
@@ -15,9 +16,13 @@ export const FaqAccordion = () => {
       className="desktop:w-[900px] max-desktop:mt-7 max-desktop:w-full mt-9">
       {FAQ.map(({ answer, question }, index) => (
         <Bordered
+          suppressHydrationWarning
           cutSide="right"
           withArrow
-          className="max-desktop:mt-3 mt-9 w-full! first:mt-0"
+          className={cn(
+            'max-desktop:mt-3 mt-9 w-full! first:mt-0',
+            'intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-opacity-in-0 intersect:motion-translate-x-in-25 intersect:motion-ease-spring-smooth'
+          )}
           key={index}>
           <AccordionItem
             value={'item-' + index}

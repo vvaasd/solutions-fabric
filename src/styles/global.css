@@ -21,6 +21,10 @@
 .container {
   @apply max-w-desktop mx-auto min-w-[320px] px-30 py-15;
   @apply max-desktop:max-w-mobile max-desktop:py-8 max-desktop:px-4;
+
+  &.lg {
+    @apply max-desktop:py-8 py-30;
+  }
 }
 
 .title {

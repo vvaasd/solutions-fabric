@@ -10,14 +10,28 @@ type Props = HTMLAttributes<'section'>;
 const { class: className, ...props } = Astro.props;
 ---
 
-<section class={cn('container relative', className)} {...props}>
-  <h2 class="title text-center">Что говорят клиенты</h2>
+<section class={cn('container lg relative', className)} {...props}>
+  <h2
+    class="title intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth text-center">
+    Что говорят клиенты
+  </h2>
 
   <ul
     class="max-desktop:flex-col max-desktop:mt-3 max-desktop:gap-2 mt-9 flex items-center justify-center gap-8">
     {
-      CLIENTS.map(({ title, text }) => (
-        <li class="max-desktop:pt-6 max-desktop:pb-5 desktop:w-[328px] desktop:h-45 max-desktop:gap-4 relative pt-8 pb-6">
+      CLIENTS.map(({ title, text }, index) => (
+        <li
+          class:list={[
+            'max-desktop:pt-6 max-desktop:pb-5 desktop:w-[328px] desktop:h-45 max-desktop:gap-4 relative pt-8 pb-6',
+            'intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth',
+            {
+              'desktop:intersect:motion-delay-100 desktop:intersect:-motion-translate-x-in-25':
+                index === 0,
+              'desktop:intersect:motion-delay-300': index === 1,
+              'desktop:intersect:motion-delay-500 desktop:intersect:motion-translate-x-in-25':
+                index === 2,
+            },
+          ]}>
           <div class="max-desktop:gap-4 flex h-full flex-col justify-between gap-1">
             <h3 class="max-desktop:text-xl text-primary order-2 mb-2 text-2xl leading-none font-bold">
               {title}
@@ -45,7 +59,7 @@ const { class: className, ...props } = Astro.props;
     type="icon"
     name="bg-ellipse-1"
     offsetX={700}
-    offsetY={-100}
+    offsetY={-40}
     width={350}
     rotate={150}
   />
@@ -53,7 +67,7 @@ const { class: className, ...props } = Astro.props;
     type="icon"
     name="bg-triangle-1"
     offsetX={630}
-    offsetY={150}
+    offsetY={210}
     width={250}
     rotate={150}
   />
@@ -62,7 +76,7 @@ const { class: className, ...props } = Astro.props;
     type="icon"
     name="bg-ellipse-1"
     offsetX={-550}
-    offsetY={250}
+    offsetY={310}
     width={200}
     rotate={150}
   />
@@ -70,7 +84,7 @@ const { class: className, ...props } = Astro.props;
     type="icon"
     name="bg-triangle-1"
     offsetX={-610}
-    offsetY={-10}
+    offsetY={50}
     width={300}
     rotate={130}
   />
