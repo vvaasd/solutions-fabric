@@ -95,6 +95,16 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       />
     </div>
     <IntersectObserver />
+    <script>
+      import Lenis from 'lenis';
+
+      new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        autoRaf: true,
+      });
+    </script>
     <Toaster client:load />
     <script is:inline>
       (() => {
