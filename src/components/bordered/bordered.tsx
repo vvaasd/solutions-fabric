@@ -65,7 +65,7 @@ export const Bordered = ({
           className={cn('max-desktop:h-2 absolute', {
             'left-0': cutSide === 'left',
             'right-0 -scale-x-100': cutSide === 'right',
-            'bottom-[calc(var(--offset-h)+(var(--segment-h)/2)-4px)]':
+            'max-desktop:bottom-[calc(var(--offset-h)+(var(--segment-h)/2)-4px)] bottom-[calc(var(--offset-h)+(var(--segment-h)/2)-10px)]':
               cutOffset.from === 'bottom',
             'top-[calc(var(--offset-h)+(var(--segment-h)/2)-10px)]':
               cutOffset.from === 'top',

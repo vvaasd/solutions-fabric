@@ -35,9 +35,11 @@ const { class: className, ...props } = Astro.props;
         </div>
         <AnchorButton
           borderClassName="intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth max-desktop:hidden mt-4"
-          href={'#' + ANCHOR_IDS.feedback}
+          href={'https://vk.ru/sofateam'}
+          target="_blank"
+          rel="noopener noreferrer"
           withArrow
-          className="max-desktop:hidden px-16">ЗАКАЗАТЬ АУДИТ</AnchorButton
+          className="max-desktop:hidden px-16">ПЕРЕЙТИ В VK</AnchorButton
         >
       </div>
       <ul class="max-desktop:gap-4 flex shrink-0 flex-col gap-8">
@@ -81,10 +83,14 @@ const { class: className, ...props } = Astro.props;
         </div>
       </div>
       <AnchorButton
+        client:load
+        suppressHydrationWarning
         borderClassName="intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth w-full desktop:hidden"
-        href={'#' + ANCHOR_IDS.feedback}
+        href={'https://vk.ru/sofateam'}
+        target="_blank"
+        rel="noopener noreferrer"
         withArrow
-        className="desktop:hidden w-full px-16">ЗАКАЗАТЬ АУДИТ</AnchorButton
+        className="desktop:hidden w-full px-16">ПЕРЕЙТИ В VK</AnchorButton
       >
     </div>
 
