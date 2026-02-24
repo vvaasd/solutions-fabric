@@ -2,7 +2,7 @@
 // import styles from './prices.module.css';
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
-import { SERVICES } from '@/components/sections/prices/prices.const';
+import { SERVICES_TABLE } from '@/components/sections/prices/prices.const';
 import { AnchorButton } from '@/components/ui';
 import { ANCHOR_IDS } from '@/const';
 
@@ -25,23 +25,31 @@ const { class: className, ...props } = Astro.props;
       className="max-desktop:hidden px-10">РАССЧИТАТЬ ПРОЕКТ</AnchorButton
     >
   </div>
-  <ul
-    class="intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth max-desktop:gap-10 max-desktop:mt-6 mt-14 flex gap-20">
-    {
-      SERVICES.map(({ title, items }) => (
-        <li>
-          <h4 class="text-primary max-desktop:text-[9px] text-2xl font-medium">
-            {title}
-          </h4>
-          <ul class="max-desktop:gap-2 max-desktop:mt-4 mt-6 flex flex-col gap-4">
-            {items.map((item) => (
-              <li class="text-foreground/98 max-desktop:text-[8px] text-xl">
+  <table
+    class="intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth max-desktop:mt-6 mt-14 w-auto border-collapse text-left">
+    <thead>
+      <tr>
+        {
+          SERVICES_TABLE.headers.map((title) => (
+            <th class="text-primary max-desktop:text-[9px] max-desktop:pb-4 max-desktop:pr-10 pr-20 pb-6 align-top text-2xl font-medium last:pr-0">
+              {title}
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        SERVICES_TABLE.rows.map((row) => (
+          <tr>
+            {row.map((item) => (
+              <td class="text-foreground/98 max-desktop:text-[8px] max-desktop:pb-2 max-desktop:pr-10 pr-20 pb-4 align-top text-xl last:pr-0">
                 {item}
-              </li>
+              </td>
             ))}
-          </ul>
-        </li>
-      ))
-    }
-  </ul>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
 </section>

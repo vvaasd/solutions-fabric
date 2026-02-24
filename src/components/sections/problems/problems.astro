@@ -27,16 +27,16 @@ const { class: className, ...props } = Astro.props;
             <li
               class={cn(
                 'relative',
-                'intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:-motion-translate-y-in-75 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth',
+                'intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:-motion-translate-y-in-75 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth text-xl',
                 {
                   'max-desktop:ml-15 max-desktop:mt-6 intersect:motion-delay-200/opacity mt-4 rotate-15':
                     index === 0,
-                  'max-desktop:mt-4 max-desktop:ml-22 mt-12 ml-12': index === 1,
-                  'max-desktop:mt-5 max-desktop:ml-32 mt-6 ml-39 -rotate-15':
+                  'max-desktop:mt-4 max-desktop:ml-22 mt-8 ml-12': index === 1,
+                  'max-desktop:mt-5 max-desktop:ml-32 mt-4 ml-39 -rotate-15':
                     index === 2,
-                  'max-desktop:mt-8 max-desktop:ml-24 mt-6 ml-30 -rotate-8':
+                  'max-desktop:mt-8 max-desktop:ml-24 mt-7 ml-30 -rotate-8':
                     index === 3,
-                  'max-desktop:mt-14 max-desktop:ml-40 mt-8 ml-50 rotate-20':
+                  'max-desktop:mt-14 max-desktop:ml-36 mt-11 ml-50 rotate-20':
                     index === 4,
                 }
               )}>
