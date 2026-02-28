@@ -1,4 +1,4 @@
 export const BREAKPOINTS = {
-  desktop: 1400,
-  mobile: 375,
+  desktop: 1200,
+  mobile: 440,
 } as const;
