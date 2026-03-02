@@ -3,13 +3,13 @@
     @apply border-border outline-ring/50;
   }
 
-  html {
-    @apply scroll-smooth;
+  html,
+  body {
+    @apply overscroll-none scroll-auto;
   }
 
   body {
     @apply font-family text-foreground bg-background transition-colors;
-    @apply scroll-smooth;
   }
 
   button:not(:disabled),
@@ -19,8 +19,8 @@
 }
 
 .container {
-  @apply max-w-desktop mx-auto min-w-[320px] px-30 py-15;
-  @apply max-desktop:max-w-mobile max-desktop:py-8 max-desktop:px-4;
+  @apply max-w-container-desktop mx-auto min-w-[320px] px-30 py-15;
+  @apply max-desktop:max-w-container-mobile max-desktop:py-8 max-desktop:px-4;
 
   &.lg {
     @apply max-desktop:py-8 py-30;
@@ -32,4 +32,29 @@
 }
 .test {
   @apply rounded-full border-2 border-red-500;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-behavior: allow-discrete;
+  transition-duration: 1ms;
+  transition-property: overflow;
 }

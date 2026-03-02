@@ -28,7 +28,6 @@ export function AnchorButton({
 
   return withArrow ? (
     <Bordered
-      suppressHydrationWarning
       className={borderClassName}
       mobileCutHeight="12px"
       cutOffset={{

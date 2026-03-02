@@ -12,10 +12,7 @@ type Props = HTMLAttributes<'section'>;
 const { class: className, ...props } = Astro.props;
 ---
 
-<section
-  id={ANCHOR_IDS.audit}
-  class={cn('container lg ', className)}
-  {...props}>
+<section id={ANCHOR_IDS.audit} class={cn('container lg', className)} {...props}>
   <h2
     class="title intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth">
     3-дневный аудит: от хаоса к плану
@@ -26,7 +23,7 @@ const { class: className, ...props } = Astro.props;
       <ul class="max-desktop:gap-9 flex flex-col gap-14">
         {
           DAYS.map(({ text, title }) => (
-            <li class="intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 intersect:motion-delay-200">
+            <li class="intersect-once not-intersect:opacity-0 intersect:motion-opacity-in-0 intersect:motion-duration-1000 intersect:motion-delay-200">
               <p class="max-desktop:text-sm max-desktop:leading-4 text-[28px] leading-[33px]">
                 {title}
               </p>
@@ -49,7 +46,7 @@ const { class: className, ...props } = Astro.props;
     <section
       class:list={[
         'max-desktop:gap-3 relative flex flex-col items-end gap-6',
-        'intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 intersect:motion-delay-100',
+        'intersect-once not-intersect:opacity-0 intersect:motion-opacity-in-0 intersect:motion-duration-1000 intersect:motion-delay-100',
       ]}>
       <h3
         class={'text-primary max-desktop:text-sm text-end text-2xl font-medium'}>
@@ -65,7 +62,6 @@ const { class: className, ...props } = Astro.props;
         }
       </ul>
       <AnchorButton
-        client:load
         href={'#' + ANCHOR_IDS.feedback}
         className="max-desktop:w-full w-fit px-10"
         borderClassName="max-desktop:w-full"

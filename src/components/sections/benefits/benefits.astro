@@ -45,7 +45,7 @@ const { class: className, ...props } = Astro.props;
       <ul class="max-desktop:gap-4 flex shrink-0 flex-col gap-8">
         {
           BENEFITS.map(({ title, icon, text }) => (
-            <li class="intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 intersect:motion-delay-200 max-desktop:gap-1 flex items-center gap-3">
+            <li class="intersect-once not-intersect:opacity-0 intersect:motion-opacity-in-0 intersect:motion-duration-1000 intersect:motion-delay-200 max-desktop:gap-1 flex items-center gap-3">
               <div class="max-desktop:text-xl text-[40px] leading-none">
                 {icon}
               </div>
@@ -62,7 +62,7 @@ const { class: className, ...props } = Astro.props;
         }
       </ul>
       <div
-        class="desktop:hidden max-desktop:flex-col max-desktop:gap-1 intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 intersect:motion-delay-200 absolute right-4 bottom-20 flex gap-4">
+        class="desktop:hidden max-desktop:flex-col max-desktop:gap-1 intersect-once not-intersect:opacity-0 intersect:motion-opacity-in-0 intersect:motion-duration-1000 intersect:motion-delay-200 absolute right-4 bottom-20 flex gap-4">
         <div class="text-primary leading-[0.9]">
           <div
             class="max-desktop:text-4xl max-desktop:text-right text-[80px] font-bold">
@@ -83,7 +83,6 @@ const { class: className, ...props } = Astro.props;
         </div>
       </div>
       <AnchorButton
-        client:load
         borderClassName="intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth w-full desktop:hidden"
         href={'https://vk.ru/sofateam'}
         target="_blank"
@@ -113,8 +112,8 @@ const { class: className, ...props } = Astro.props;
       type="radial"
       offsetX={-750}
       offsetY={-400}
-      width="1300px"
-      height="1300px"
+      width={1300}
+      height={300}
       colorFrom="#373629"
       colorTo="transparent"
       opacity={0.8}

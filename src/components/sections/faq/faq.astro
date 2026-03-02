@@ -18,13 +18,13 @@ const { class: className, ...props } = Astro.props;
     class="title intersect-once intersect:motion-delay-100 not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth text-center">
     FAQ
   </h2>
-  <FaqAccordion client:visible />
+  <FaqAccordion client:load />
   <BackgroundElement
     type="radial"
     offsetX={860}
     offsetY={-400}
-    width="1500px"
-    height="1500px"
+    width={1500}
+    height={1500}
     colorFrom="#402B20"
     colorTo="transparent"
     opacity={0.6}
@@ -32,8 +32,9 @@ const { class: className, ...props } = Astro.props;
   <BackgroundElement
     type="icon"
     name="bg-shape-1"
-    offsetX={-700}
-    offsetY={0}
-    width={700}
+    offsetX={-800}
+    offsetY={200}
+    width={850}
+    rotate={-100}
   />
 </section>

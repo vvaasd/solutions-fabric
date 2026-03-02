@@ -1,6 +1,5 @@
 // import styles from './bordered.module.css';
 import { Icon } from '@/components';
-import { useResize } from '@/hooks';
 import { cn } from '@/lib';
 
 type BorderedProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -29,21 +28,19 @@ export const Bordered = ({
   children,
   ...props
 }: BorderedProps) => {
-  const { screenType } = useResize();
-
-  const isMobile = screenType === 'mobile';
-
   const cssVars = {
-    '--segment-h': isMobile ? mobileCutHeight : cutHeight,
-    '--offset-h': isMobile
-      ? cutOffset.mobileOffsetValue
-      : cutOffset.offsetValue,
+    '--segment-h-m': mobileCutHeight,
+    '--segment-h-d': cutHeight,
+    '--offset-h-m': cutOffset.mobileOffsetValue,
+    '--offset-h-d': cutOffset.offsetValue,
   } as React.CSSProperties;
 
   return (
     <div
       style={{ ...cssVars }}
       className={cn(
+        '[--arrow-offset:10px] [--offset-h:var(--offset-h-d)] [--segment-h:var(--segment-h-d)]',
+        'max-desktop:[--segment-h:var(--segment-h-m)] max-desktop:[--offset-h:var(--offset-h-m)] max-desktop:[--arrow-offset:4px]',
         'border-primary before:bg-primary after:bg-primary relative w-fit border-y before:absolute before:top-0 before:w-px after:absolute after:bottom-0 after:w-px',
         {
           'after:border-l-px before:border-l-px border-r before:left-0 after:left-0':
@@ -65,9 +62,9 @@ export const Bordered = ({
           className={cn('max-desktop:h-2 absolute', {
             'left-0': cutSide === 'left',
             'right-0 -scale-x-100': cutSide === 'right',
-            'max-desktop:bottom-[calc(var(--offset-h)+(var(--segment-h)/2)-4px)] bottom-[calc(var(--offset-h)+(var(--segment-h)/2)-10px)]':
+            'bottom-[calc(var(--offset-h)+(var(--segment-h)/2)-var(--arrow-offset))]':
               cutOffset.from === 'bottom',
-            'top-[calc(var(--offset-h)+(var(--segment-h)/2)-10px)]':
+            'top-[calc(var(--offset-h)+(var(--segment-h)/2)-var(--arrow-offset))]':
               cutOffset.from === 'top',
           })}
         />

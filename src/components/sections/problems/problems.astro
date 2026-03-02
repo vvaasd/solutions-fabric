@@ -1,9 +1,11 @@
 ---
 // import styles from './problems.module.css';
 import type { HTMLAttributes } from 'astro/types';
+import { Image } from 'astro:assets';
 import { cn } from '@/lib';
 import { ISSUES, REASONS } from '@/components/sections/problems/problems.const';
-import { BackgroundElement, Bordered, Icon } from '@/components';
+import { BackgroundElement, Bordered } from '@/components';
+import { IMAGES } from '@/const';
 
 type Props = HTMLAttributes<'section'>;
 
@@ -41,7 +43,6 @@ const { class: className, ...props } = Astro.props;
                 }
               )}>
               <Bordered
-                client:load
                 cutOffset={{
                   from: 'bottom',
                   offsetValue: '26px',
@@ -58,11 +59,9 @@ const { class: className, ...props } = Astro.props;
           ))
         }
       </ul>
-      <div>
-        <Icon
-          name="house"
-          className="max-desktop:w-[288px] max-desktop:-left-15 max-desktop:top-14 absolute top-23 -left-40 -z-10"
-        />
+      <div
+        class="max-desktop:w-[288px] max-desktop:-left-15 max-desktop:top-14 absolute top-23 -left-40 -z-10 w-[436px]">
+        <Image src={IMAGES.house} width={436} alt="" />
       </div>
     </div>
     <div>
@@ -134,19 +133,18 @@ const { class: className, ...props } = Astro.props;
     type="icon"
     name="bg-shape-1"
     offsetX={750}
-    offsetY={150}
-    width={800}
-    rotate={180}
+    offsetY={500}
+    width={900}
+    rotate={90}
   />
   <BackgroundElement
     type="radial"
     offsetX={700}
     offsetY={150}
-    width="1400px"
-    height="1400px"
+    width={1400}
+    height={1400}
     colorFrom="#402B20"
     colorTo="transparent"
     opacity={0.8}
-    class=""
   />
 </section>

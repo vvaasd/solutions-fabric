@@ -13,7 +13,7 @@ const { class: className, ...props } = Astro.props;
 
 <header
   class={cn(
-    'max-w-desktop max-desktop:max-w-mobile mx-auto flex justify-between gap-6 items-center py-4 px-30 max-desktop:px-8',
+    'max-w-container-desktop max-desktop:max-w-container-mobile mx-auto flex justify-between gap-6 items-center py-4 px-30 max-desktop:px-8',
     className
   )}
   {...props}>
@@ -47,6 +47,6 @@ const { class: className, ...props } = Astro.props;
     className="max-desktop:hidden">ЗАКАЗАТЬ АУДИТ</AnchorButton
   >
   <div class="desktop:hidden">
-    <MobileNav client:visible />
+    <MobileNav client:load />
   </div>
 </header>

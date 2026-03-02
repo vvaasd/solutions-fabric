@@ -1,11 +1,12 @@
 ---
-import { Icon } from '@/components';
-import type { IconName } from '@/types';
+import type { ImageName } from '@/types';
+import { IMAGES } from '@/const';
+import { Image } from 'astro:assets';
 
 type Props = {
   type?: 'icon' | 'radial' | 'linear';
   /** Имя иконки (обязательно, если type='icon') */
-  name?: IconName;
+  name?: ImageName;
   /** Смещение по X от центра (в пикселях). Например: 400 или -200 */
   offsetX?: number;
   /** Смещение по Y от центра (в пикселях) */
@@ -13,13 +14,11 @@ type Props = {
   /** Поворот в градусах */
   rotate?: number;
   /** Ширина (для градиентов), например '500px' или '100%' */
-  width?: string | number;
+  width?: number;
   /** Высота (для градиентов) */
   height?: string | number;
   /** Прозрачность (0-1) */
   opacity?: number;
-  /** Сила размытия для градиентов (класс Tailwind или значение) */
-  blur?: string;
   /** Начальный цвет градиента */
   colorFrom?: string;
   colorVia?: string;
@@ -27,6 +26,7 @@ type Props = {
   class?: string;
   noTranslate?: boolean;
   desktopOnly?: boolean;
+  loading?: 'eager' | 'lazy';
 };
 
 const {
@@ -38,57 +38,79 @@ const {
   width,
   height,
   opacity = 1,
-  blur = '',
   colorFrom = '#402B20',
   colorTo = 'rgba(0,0,0,0)',
   colorVia = '',
   class: className,
   noTranslate,
   desktopOnly = true,
+  loading,
 } = Astro.props;
 
-// 1. Формируем стили позиционирования
+const isIcon = type === 'icon';
+
 const transformStyle = !noTranslate
-  ? `translate(-50%, 0) translate(${offsetX}px, ${offsetY}px) rotate(${rotate}deg)`
-  : '';
+  ? `translate(calc(-50% + ${offsetX}px), ${offsetY}px) rotate(${rotate}deg)`
+  : rotate !== 0
+    ? `rotate(${rotate}deg)`
+    : '';
+
+const finalTransform = transformStyle
+  ? `${transformStyle} ${!isIcon ? 'translateZ(0)' : ''}`
+  : !isIcon
+    ? 'translateZ(0)'
+    : '';
 
 const sizeStyle = {
   width: typeof width === 'number' ? `${width}px` : width,
   height: typeof height === 'number' ? `${height}px` : height,
 };
 
-// 2. Формируем фон для градиентов
-let backgroundStyle = '';
-
+let backgroundStyle;
 if (type === 'radial') {
-  // Радиальный: от центра к краям
-  backgroundStyle = `radial-gradient(closest-side, ${colorFrom}, ${colorTo})`;
+  backgroundStyle = `radial-gradient(ellipse closest-side at center, ${colorFrom}, ${colorTo})`;
 } else if (type === 'linear') {
-  // Линейный: сверху вниз
   backgroundStyle = `linear-gradient(180deg, ${colorFrom}, ${colorVia ? colorVia + ', ' : ''}${colorTo})`;
 }
+
+const gpuHacks = !isIcon
+  ? {
+      willChange: 'transform',
+      WebkitBackfaceVisibility: 'hidden',
+      backfaceVisibility: 'hidden',
+      WebkitPerspective: 1000,
+      perspective: 1000,
+    }
+  : {};
 ---
 
 <div
   class:list={[
-    'pointer-events-none absolute top-0 left-1/2 -z-100 select-none',
-    // Применяем blur только если это не иконка (или если явно хотим размыть иконку)
+    'pointer-events-none absolute top-0 left-1/2 select-none',
     {
-      [blur]: type !== 'icon',
-      ['-z-10']: type !== 'icon',
       'max-desktop:hidden': desktopOnly,
     },
     className,
   ]}
   style={{
-    transform: transformStyle,
+    zIndex: type === 'icon' ? -100 : -10,
+    transform: finalTransform,
     opacity: opacity,
     background: backgroundStyle,
     ...sizeStyle,
+    ...gpuHacks,
   }}>
   {
     type === 'icon' && name && (
-      <Icon name={name} className="block h-full w-full text-current" />
+      <Image
+        width={width}
+        format="webp"
+        quality="mid"
+        src={IMAGES[name]}
+        class="block h-full w-full text-current"
+        loading={loading}
+        alt=""
+      />
     )
   }
 </div>
