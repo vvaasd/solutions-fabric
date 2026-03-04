@@ -1,12 +1,11 @@
 // import styles from './feedbackForm.module.css';
 import { feedbackFormSchema } from './feedbackForm.module.validation';
 import type { FeedbackFormData } from './feedbackForm.module.types';
-import { cn } from '@/lib';
+import { cn, toast } from '@/lib';
 import { FormProvider, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Label, Button, AnchorButton } from '@/components/ui';
 import { RHFCheckbox, RHFError, RHFInput, RHFTextarea } from '@/components/RHF';
-import { toast } from 'sonner';
 import { Loader2 } from 'lucide-react';
 
 type FeedbackFormProps = React.HTMLAttributes<HTMLFormElement>;
@@ -50,16 +49,17 @@ export const FeedbackForm = ({ className, ...props }: FeedbackFormProps) => {
         throw new Error(errorData.message || 'Response not ok');
       }
 
-      toast.success('Заявка успешно отправлена!');
+      toast('Заявка успешно отправлена!', 'success');
       reset();
     } catch {
-      toast.error('Ошибка сервера, попробуйте позже.');
+      toast('Ошибка сервера, попробуйте позже.', 'error');
     }
   };
 
   const onValidationError = () => {
-    toast.error(
-      'Введите ваше имя, подтвердите согласие и\u00A0укажите\u00A0хотя\u00A0бы\u00A0один\u00A0способ\u00A0связи.'
+    toast(
+      'Введите ваше имя, подтвердите согласие и\u00A0укажите\u00A0хотя\u00A0бы\u00A0один\u00A0способ\u00A0связи.',
+      'error'
     );
   };
 

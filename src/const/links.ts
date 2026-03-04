@@ -10,19 +10,19 @@ export const ANCHOR_IDS = {
 export const NAV_LINKS: { label: string; href: string }[] = [
   {
     label: 'Главная',
-    href: '#' + ANCHOR_IDS.hero,
+    href: '/#' + ANCHOR_IDS.hero,
   },
   {
     label: 'Аудит за 3 дня',
-    href: '#' + ANCHOR_IDS.audit,
+    href: '/#' + ANCHOR_IDS.audit,
   },
   {
     label: 'Цены',
-    href: '#' + ANCHOR_IDS.price,
+    href: '/#' + ANCHOR_IDS.price,
   },
   {
     label: 'Контакты',
-    href: '#' + ANCHOR_IDS.contacts,
+    href: '/#' + ANCHOR_IDS.contacts,
   },
 ];
 

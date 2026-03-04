@@ -12,7 +12,7 @@ type Props = HTMLAttributes<'section'>;
 const { class: className, ...props } = Astro.props;
 ---
 
-<section class={cn('container', className)} {...props}>
+<section class={cn('container relative', className)} {...props}>
   <h2
     class:list={[
       'title max-desktop:text-base! max-desktop:text-center desktop:max-w-[500px] leading-[1.16]!',

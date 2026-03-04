@@ -7,7 +7,7 @@ import {
 } from '@/components';
 import '../styles/index.css';
 // import { SITE_URL } from 'astro:env/client';
-import { Toaster } from '@/components/ui';
+import { ClientRouter } from 'astro:transitions';
 
 type MetaKey =
   | 'title'
@@ -61,6 +61,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Roboto:wght@300..700&display=swap"
       rel="stylesheet"
     />
+    <ClientRouter />
   </head>
   <body>
     <div class="relative overflow-x-clip">
@@ -94,6 +95,57 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       />
     </div>
     <IntersectObserver />
+
+    <div
+      id="toast-container"
+      class="pointer-events-none fixed right-4 bottom-4 z-9999 flex flex-col gap-2">
+    </div>
+
+    <script>
+      const handleToast = (e: Event) => {
+        const { message, type } = (e as CustomEvent).detail;
+
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const icons = {
+          success: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-icon lucide-circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`,
+          error: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-x-icon lucide-circle-x"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>`,
+        };
+
+        const iconSpan = document.createElement('span');
+        const parser = new DOMParser();
+        const svgDoc = parser.parseFromString(
+          icons[type as 'success' | 'error'],
+          'image/svg+xml'
+        );
+        iconSpan.appendChild(svgDoc.documentElement);
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = message;
+
+        const toast = document.createElement('div');
+
+        toast.className = `px-4 py-3 max-desktop:text-xs max-desktop:px-2 max-desktop:py-1 max-desktop:gap-1 max-desktop:max-w-[288px] max-w-[350px] border border-primary text-primary text-sm pointer-events-auto transition-all duration-300 translate-y-4 opacity-0 flex items-center gap-2 `;
+
+        toast.append(iconSpan, textSpan);
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-4', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 3500);
+      };
+
+      document.addEventListener('astro:page-load', () => {
+        window.removeEventListener('app-toast', handleToast);
+        window.addEventListener('app-toast', handleToast);
+      });
+    </script>
     <script>
       import Lenis from 'lenis';
 
@@ -104,20 +156,27 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         autoRaf: true,
       });
 
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener('click', (event: Event) => {
+      const handleAnchorClick = (event: Event) => {
+        const anchor = event.currentTarget as HTMLAnchorElement;
+        const href = anchor.getAttribute('href');
+        if (!href || !href.includes('#')) return;
+        const hash = href.substring(href.indexOf('#'));
+        const targetElement = document.querySelector(hash) as HTMLElement;
+        if (targetElement) {
           event.preventDefault();
+          lenis.scrollTo(targetElement);
+        }
+      };
 
-          const target = event.currentTarget as HTMLAnchorElement;
-          const targetId = target.getAttribute('href');
-
-          if (targetId && targetId !== '#') {
-            lenis.scrollTo(targetId);
-          }
+      document.addEventListener('astro:page-load', () => {
+        lenis.resize();
+        const anchors = document.querySelectorAll('a[href*="#"]');
+        anchors.forEach((anchor) => {
+          anchor.removeEventListener('click', handleAnchorClick);
+          anchor.addEventListener('click', handleAnchorClick);
         });
       });
     </script>
-    <Toaster client:load />
     <script is:inline>
       (() => {
         const entries = performance.getEntriesByType('navigation');
