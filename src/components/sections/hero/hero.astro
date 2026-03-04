@@ -27,7 +27,7 @@ const { class: className, ...props } = Astro.props;
     Выводим <span class="font-second text-primary">vibecode</span> в&nbsp;стабильный
     продакшен за&nbsp;3&nbsp;дня аудита
   </h1>
-  <ul class="max-desktop:hidden mt-8 flex items-center justify-center gap-4">
+  <ul class="max-desktop:hidden mt-8 flex justify-center gap-4">
     {
       STEPS.map(({ text, title }, index) => {
         const isLast = index === STEPS.length - 1;
@@ -35,7 +35,7 @@ const { class: className, ...props } = Astro.props;
         return (
           <li
             class:list={[
-              'flex items-center justify-center gap-4',
+              'flex justify-center gap-4',
               'motion-opacity-in-0 -motion-translate-y-in-50 motion-ease-spring-smooth',
               {
                 'motion-delay-350': index === 0,
@@ -55,7 +55,9 @@ const { class: className, ...props } = Astro.props;
               <p class="max-w-fit text-center text-xl">{title}</p>
               <p class="text-primary w-min text-center">{text}</p>
             </div>
-            {!isLast && <Icon name="arrow-right-long" className="h-5" />}
+            {!isLast && (
+              <Icon name="arrow-right-long" className="h-5 self-center" />
+            )}
           </li>
         );
       })

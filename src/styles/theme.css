@@ -2,9 +2,9 @@
   --font-family: 'Roboto', sans-serif;
   --font-second: 'JetBrains Mono', monospace;
   --breakpoint-desktop: 1200px;
-  --breakpoint-mobile: 440px;
+  --breakpoint-mobile: 768px;
   --spacing-container-desktop: 1400px;
-  --spacing-container-mobile: 440px;
+  --spacing-container-mobile: 768px;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

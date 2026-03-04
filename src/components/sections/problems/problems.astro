@@ -12,18 +12,19 @@ type Props = HTMLAttributes<'section'>;
 const { class: className, ...props } = Astro.props;
 ---
 
-<section class={cn('container relative', className)} {...props}>
+<section class={cn('container', className)} {...props}>
   <h2
     class:list={[
-      'title max-desktop:text-base! max-w-[500px] leading-[1.16]!',
+      'title max-desktop:text-base! max-desktop:text-center desktop:max-w-[500px] leading-[1.16]!',
       'intersect:motion-delay-100 intersect-once not-intersect:opacity-0 intersect:motion-translate-y-in-50 intersect:motion-opacity-in-0 intersect:motion-ease-spring-smooth',
     ]}>
     Когда пора звать продакшн-инженеров
   </h2>
   <div
     class="max-desktop:flex-col max-desktop:gap-12 max-desktop:mt-8 mt-10 flex justify-between">
-    <div class="max-desktop:ml-0 relative mb-10 ml-20">
-      <ul class="max-desktop:pl-3 flex flex-col">
+    <div
+      class="max-desktop:ml-0 max-desktop:flex max-desktop:justify-center mb-10 ml-20">
+      <ul class="max-desktop:pl-6 absolute flex flex-col">
         {
           REASONS.map((item, index) => (
             <li
@@ -60,8 +61,11 @@ const { class: className, ...props } = Astro.props;
         }
       </ul>
       <div
-        class="max-desktop:w-[288px] max-desktop:-left-15 max-desktop:top-14 absolute top-23 -left-40 -z-10 w-[436px]">
-        <Image src={IMAGES.house} width={436} alt="" />
+        class="max-desktop:w-[288px] max-desktop:h-[476px] relative w-[436px]">
+        <div
+          class="max-desktop:-left-15 max-desktop:top-14 max-desktop:w-[288px] absolute top-23 -left-40 -z-10 w-[436px]">
+          <Image src={IMAGES.house} width={436} alt="" />
+        </div>
       </div>
     </div>
     <div>
