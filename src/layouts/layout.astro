@@ -8,6 +8,7 @@ import {
   IntersectObserver,
   Lenis,
   RemoveHashOnReload,
+  YandexMetrika,
 } from '@/components/scripts';
 
 type MetaKey =
@@ -62,6 +63,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Roboto:wght@300..700&display=swap"
       rel="stylesheet"
     />
+    <YandexMetrika />
     <ClientRouter />
   </head>
   <body>

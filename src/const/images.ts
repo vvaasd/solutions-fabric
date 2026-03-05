@@ -10,5 +10,5 @@ export const IMAGES = {
   'bg-shape-1': bgShape1,
   'bg-star-1': bgStar1,
   'bg-triangle-1': bgTriangle1,
-  house: house,
+  'house': house,
 } as const;
