@@ -1,0 +1,38 @@
+<script>
+  import Lenis from 'lenis';
+
+  const lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    autoRaf: true,
+  });
+
+  const handleAnchorClick = (event: Event) => {
+    const anchor = event.currentTarget as HTMLAnchorElement;
+    const href = anchor.getAttribute('href');
+    if (!href || !href.includes('#')) return;
+    const hash = href.substring(href.indexOf('#'));
+    const targetElement = document.querySelector(hash) as HTMLElement;
+    if (targetElement) {
+      event.preventDefault();
+      lenis.scrollTo(targetElement);
+    }
+  };
+
+  document.addEventListener('astro:after-swap', () => {
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+      lenis.scrollTo(0, { immediate: true });
+    }
+  });
+
+  document.addEventListener('astro:page-load', () => {
+    lenis.resize();
+    const anchors = document.querySelectorAll('a[href*="#"]');
+    anchors.forEach((anchor) => {
+      anchor.removeEventListener('click', handleAnchorClick);
+      anchor.addEventListener('click', handleAnchorClick);
+    });
+  });
+</script>

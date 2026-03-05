@@ -1,0 +1,11 @@
+<script is:inline>
+  (() => {
+    const entries = performance.getEntriesByType('navigation');
+    const navType = entries.length > 0 ? entries[0].type : null;
+    const isReloaded = navType === 'reload';
+
+    if (isReloaded && typeof window !== 'undefined') {
+      history.replaceState(null, '', window.location.pathname);
+    }
+  })();
+</script>

@@ -9,7 +9,7 @@ import sitemap from '@astrojs/sitemap';
 import process from 'node:process';
 import { loadEnv } from 'vite';
 import { iconTypeGenerator, imageGenerator } from './integrations';
-
+import partytown from '@astrojs/partytown';
 import node from '@astrojs/node';
 
 const env = loadEnv(process.env.NODE_ENV || 'development', process.cwd(), '');
@@ -26,6 +26,11 @@ export default defineConfig({
       imageDir: './src/assets/images',
       outputPath: './src/const/images.ts',
       supportedExtensions: ['.webp', '.jpg', '.jpeg', '.png', '.avif'],
+    }),
+    partytown({
+      config: {
+        forward: ['ym'],
+      },
     }),
   ],
   site: env.SITE_URL,

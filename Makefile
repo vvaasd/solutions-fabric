@@ -22,7 +22,7 @@ release: build push
 run:
 	docker run -d \
 		--name $(CONTAINER_NAME) \
-		-p 8002:8002 \
+		-p 3000:3000 \
 		--env-file .env \
 		$(IMAGE_NAME):$(TAG)
 

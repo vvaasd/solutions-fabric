@@ -1,0 +1,45 @@
+<script>
+  const handleToast = (event: Event) => {
+    const { message, type } = (event as CustomEvent).detail;
+
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+
+    const icons = {
+      success: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-icon lucide-circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`,
+      error: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-x-icon lucide-circle-x"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>`,
+    };
+
+    const iconSpan = document.createElement('span');
+    const parser = new DOMParser();
+    const svgDoc = parser.parseFromString(
+      icons[type as 'success' | 'error'],
+      'image/svg+xml'
+    );
+    iconSpan.appendChild(svgDoc.documentElement);
+
+    const textSpan = document.createElement('span');
+    textSpan.textContent = message;
+
+    const toast = document.createElement('div');
+
+    toast.className = `px-4 py-3 max-desktop:text-xs max-desktop:px-2 max-desktop:py-1 max-desktop:gap-1 max-desktop:max-w-[288px] max-w-[350px] border border-primary text-primary text-sm pointer-events-auto transition-all duration-300 translate-y-4 opacity-0 flex items-center gap-2 `;
+
+    toast.append(iconSpan, textSpan);
+    container.appendChild(toast);
+
+    requestAnimationFrame(() => {
+      toast.classList.remove('translate-y-4', 'opacity-0');
+    });
+
+    setTimeout(() => {
+      toast.classList.add('opacity-0');
+      setTimeout(() => toast.remove(), 300);
+    }, 3500);
+  };
+
+  document.addEventListener('astro:page-load', () => {
+    window.removeEventListener('app-toast', handleToast);
+    window.addEventListener('app-toast', handleToast);
+  });
+</script>

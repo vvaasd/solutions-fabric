@@ -6,8 +6,8 @@ services:
       - '3000:3000'
     environment:
       - GOOGLE_SHEETS_URL=https://script.google.com/macros/s/AKfycbyoit7hDIOrIaeBT9YfBUF1FVvRefOzPijMlbKtYu857xVy0j-s8D2QrLYiEam6tBgfdg/exec
-      - SITE_URL=https://example.com
-      - SITE_URL_DISPLAY=https://example.com
+      - SITE_URL=http://vibecoding.solutionfactory.ru
+      - SITE_URL_DISPLAY=http://vibecoding.solutionfactory.ru
     networks:
       - vibecoding-net
 

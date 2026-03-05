@@ -51,6 +51,9 @@ export const FeedbackForm = ({ className, ...props }: FeedbackFormProps) => {
 
       toast('Заявка успешно отправлена!', 'success');
       reset();
+      if (typeof ym === 'function') {
+        ym(107142143, 'reachGoal', 'success_form_submission');
+      }
     } catch {
       toast('Ошибка сервера, попробуйте позже.', 'error');
     }

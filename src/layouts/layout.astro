@@ -1,13 +1,14 @@
 ---
-import {
-  BackgroundElement,
-  Footer,
-  Header,
-  IntersectObserver,
-} from '@/components';
+import { BackgroundElement, Footer, Header } from '@/components';
 import '../styles/index.css';
 // import { SITE_URL } from 'astro:env/client';
 import { ClientRouter } from 'astro:transitions';
+import {
+  Toaster,
+  IntersectObserver,
+  Lenis,
+  RemoveHashOnReload,
+} from '@/components/scripts';
 
 type MetaKey =
   | 'title'
@@ -64,6 +65,16 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <ClientRouter />
   </head>
   <body>
+    <noscript>
+      <div>
+        <img
+          src="https://mc.yandex.ru/watch/107142143"
+          style="position:absolute; left:-9999px;"
+          alt=""
+        />
+      </div>
+    </noscript>
+
     <div class="relative overflow-x-clip">
       <Header
         class={'motion-ease-spring-smooth motion-opacity-in-0 -motion-translate-y-in-25'}
@@ -94,99 +105,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         colorTo="transparent"
       />
     </div>
-    <IntersectObserver />
 
     <div
       id="toast-container"
       class="pointer-events-none fixed right-4 bottom-4 z-9999 flex flex-col gap-2">
     </div>
 
-    <script>
-      const handleToast = (e: Event) => {
-        const { message, type } = (e as CustomEvent).detail;
-
-        const container = document.getElementById('toast-container');
-        if (!container) return;
-
-        const icons = {
-          success: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-icon lucide-circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`,
-          error: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-x-icon lucide-circle-x"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>`,
-        };
-
-        const iconSpan = document.createElement('span');
-        const parser = new DOMParser();
-        const svgDoc = parser.parseFromString(
-          icons[type as 'success' | 'error'],
-          'image/svg+xml'
-        );
-        iconSpan.appendChild(svgDoc.documentElement);
-
-        const textSpan = document.createElement('span');
-        textSpan.textContent = message;
-
-        const toast = document.createElement('div');
-
-        toast.className = `px-4 py-3 max-desktop:text-xs max-desktop:px-2 max-desktop:py-1 max-desktop:gap-1 max-desktop:max-w-[288px] max-w-[350px] border border-primary text-primary text-sm pointer-events-auto transition-all duration-300 translate-y-4 opacity-0 flex items-center gap-2 `;
-
-        toast.append(iconSpan, textSpan);
-        container.appendChild(toast);
-
-        requestAnimationFrame(() => {
-          toast.classList.remove('translate-y-4', 'opacity-0');
-        });
-
-        setTimeout(() => {
-          toast.classList.add('opacity-0');
-          setTimeout(() => toast.remove(), 300);
-        }, 3500);
-      };
-
-      document.addEventListener('astro:page-load', () => {
-        window.removeEventListener('app-toast', handleToast);
-        window.addEventListener('app-toast', handleToast);
-      });
-    </script>
-    <script>
-      import Lenis from 'lenis';
-
-      const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        autoRaf: true,
-      });
-
-      const handleAnchorClick = (event: Event) => {
-        const anchor = event.currentTarget as HTMLAnchorElement;
-        const href = anchor.getAttribute('href');
-        if (!href || !href.includes('#')) return;
-        const hash = href.substring(href.indexOf('#'));
-        const targetElement = document.querySelector(hash) as HTMLElement;
-        if (targetElement) {
-          event.preventDefault();
-          lenis.scrollTo(targetElement);
-        }
-      };
-
-      document.addEventListener('astro:page-load', () => {
-        lenis.resize();
-        const anchors = document.querySelectorAll('a[href*="#"]');
-        anchors.forEach((anchor) => {
-          anchor.removeEventListener('click', handleAnchorClick);
-          anchor.addEventListener('click', handleAnchorClick);
-        });
-      });
-    </script>
-    <script is:inline>
-      (() => {
-        const entries = performance.getEntriesByType('navigation');
-        const navType = entries.length > 0 ? entries[0].type : null;
-        const isReloaded = navType === 'reload';
-
-        if (isReloaded && typeof window !== 'undefined') {
-          history.replaceState(null, '', window.location.pathname);
-        }
-      })();
-    </script>
+    <IntersectObserver />
+    <Toaster />
+    <Lenis />
+    <RemoveHashOnReload />
   </body>
 </html>

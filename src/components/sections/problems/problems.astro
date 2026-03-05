@@ -64,7 +64,12 @@ const { class: className, ...props } = Astro.props;
         class="max-desktop:w-[288px] max-desktop:h-[476px] relative w-[436px]">
         <div
           class="max-desktop:-left-15 max-desktop:top-14 max-desktop:w-[288px] absolute top-23 -left-40 -z-10 w-[436px]">
-          <Image src={IMAGES.house} width={436} alt="" />
+          <Image
+            src={IMAGES.house}
+            widths={[872, 436, 576, 288]}
+            sizes={`(max-width: 1199px) 436px, 288px`}
+            alt="Ломающийся дом (сервис)"
+          />
         </div>
       </div>
     </div>

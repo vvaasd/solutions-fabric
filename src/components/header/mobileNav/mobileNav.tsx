@@ -11,7 +11,7 @@ import { NAV_LINKS } from '@/const';
 export const MobileNav = () => {
   return (
     <DropdownMenu modal={false}>
-      <DropdownMenuTrigger className="rounded-lg">
+      <DropdownMenuTrigger className="rounded-lg" aria-label="Меню навигации">
         <Icon name="burger" />
       </DropdownMenuTrigger>
       <DropdownMenuContent
