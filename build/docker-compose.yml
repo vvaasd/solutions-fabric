@@ -7,7 +7,7 @@ services:
     environment:
       - GOOGLE_SHEETS_URL=https://script.google.com/macros/s/AKfycbyoit7hDIOrIaeBT9YfBUF1FVvRefOzPijMlbKtYu857xVy0j-s8D2QrLYiEam6tBgfdg/exec
       - SITE_URL=http://vibecoding.solutionfactory.ru
-      - SITE_URL_DISPLAY=http://vibecoding.solutionfactory.ru
+      - SITE_URL_DISPLAY=https://vibecoding.solutionfactory.ru
     networks:
       - vibecoding-net
 
