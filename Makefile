@@ -1,3 +1,8 @@
+ifneq ("$(wildcard .env)","")
+    include .env
+    export
+endif
+
 IMAGE_NAME=vvaas/vibecoding
 TAG=latest
 CONTAINER_NAME=vibecoding
@@ -7,10 +12,8 @@ CONTAINER_NAME=vibecoding
 # --- Сборка и Пуш ---
 build:
 	docker build \
-		-t $(IMAGE_NAME):$(TAG) .
-
-build-no-cache:
-	docker build --no-cache \
+		--build-arg GOOGLE_SHEETS_URL="$(GOOGLE_SHEETS_URL)" \
+		--build-arg SITE_URL="$(SITE_URL)" \
 		-t $(IMAGE_NAME):$(TAG) .
 
 push:
@@ -22,7 +25,7 @@ release: build push
 run:
 	docker run -d \
 		--name $(CONTAINER_NAME) \
-		-p 3000:3000 \
+		-p 80:80 \
 		--env-file .env \
 		$(IMAGE_NAME):$(TAG)
 

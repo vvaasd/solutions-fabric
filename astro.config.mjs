@@ -43,11 +43,6 @@ export default defineConfig({
         access: 'public',
         default: 'https://example.com',
       }),
-      SITE_URL_DISPLAY: envField.string({
-        context: 'client',
-        access: 'public',
-        default: 'https://example.com',
-      }),
       GOOGLE_SHEETS_URL: envField.string({
         context: 'server',
         access: 'secret',
